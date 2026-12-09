@@ -1,0 +1,53 @@
+# Rohit's Instagram reels (@rohit_tec_legal)
+
+Daily legal reels for advocates, law students and the public, in Hindi, posted to Instagram
+account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** connector
+(connector `instagram`, action `create_video_post`).
+
+## Fixed rules from Rohit
+- **Every reel uses Rohit's own recorded voice.** Never use a computer/TTS voice, never imitate or clone his voice.
+- 3 reels a day, posted at **8:00, 13:00 and 19:00 IST**.
+- Make them as attractive as possible: real high-quality photos behind every section, animation, word-by-word captions,
+  cinematic background music (original, made by `reelkit/music.py` — never copyrighted songs).
+- Remove hesitations/long pauses from his recording (make_reel.py does this automatically).
+- Good-quality photos only (Unsplash at w=4000, or the ones in `assets/photos/`). No photos of real people/politicians.
+- Every caption ends with relevant hashtags (8–12), mixing Hindi-audience and legal tags.
+- Facts must be checked against a reliable source (judgment text, LiveLaw, Bar & Bench, official sites) before scripting.
+  Never invent case names, sections or dates.
+- Talk to Rohit in simple Hinglish. He is not technical: give step-by-step, short instructions.
+
+## Daily workflow (the evening scheduled task)
+1. `git clone` this repo (if not present) and run `bash reelkit/setup.sh`.
+2. Research and write **3 scripts** for tomorrow (each 35–55 seconds when read, ~90–130 words):
+   - 8:00 — law tip / BNS-BNSS-BSA explainer / rights of the public (evergreen).
+   - 13:00 — latest important legal news (Supreme Court / High Court / Rajasthan) from the last 1–2 days.
+   - 19:00 — another news item or a law-student topic (landmark judgment, maxim, exam/judiciary tip).
+   Each script starts with a hook line, ends with "ऐसी ही कानूनी जानकारी के लिए फॉलो करें, रोहित टेक लीगल।"
+   Write in Devanagari, short sentences, end sentences with । or ?
+3. Send the 3 scripts to Rohit (SendUserMessage + PushNotification) and ask him to record each as a separate
+   WhatsApp voice note and attach them in that chat, in order (Reel 1, 2, 3).
+4. When recordings arrive: for each, write a spec JSON (see `reelkit/example-spec.json`) — sections every 5–9 seconds,
+   each with a strong photo and a short card (2–4 lines). Then:
+   `STILLS=1,10,20,30 python3 reelkit/make_reel.py spec.json` → look at the stills → full render
+   `python3 reelkit/make_reel.py spec.json`.
+5. Copy each final mp4 into the repo root as `YYYY-MM-DD-slot-topic.mp4`, commit and push
+   (`git -c push.negotiate=true push`). Public URL for Instagram:
+   `https://cdn.jsdelivr.net/gh/rc87207-cmd/reels@main/<file>.mp4` (check it returns `content-type: video/mp4`).
+   jsDelivr caches `@main` — if a file with the same name changed, use a new file name.
+6. Send the 3 reels to Rohit for a look.
+7. Create 3 one-shot scheduled tasks (run_once_at next day 08:00, 13:00, 19:00 `[Asia/Kolkata]`), each with a
+   standalone prompt: call Windsor `execute_action` connector `instagram`, account `17841474775637019`,
+   action `create_video_post`, params `{video_url, caption, share_to_feed: true}`; then confirm it is live and notify Rohit.
+   If a slot time has already passed when the reels are ready, post that reel right away instead.
+
+## Finding photos
+- `assets/photos/` has ready, licensed, high-res photos (Supreme Court building, gavels, lady justice, ballot box,
+  signing documents, court pillars, law library).
+- More: WebFetch `https://unsplash.com/s/photos/<topic>` and ask for `https://images.unsplash.com/photo-...` URLs
+  (skip plus.unsplash.com — those are paid). Put the URL directly in the spec; make_reel downloads it at 4000px.
+- Wikimedia Commons upload.wikimedia.org works but is often rate-limited (HTTP 429).
+
+## Tools
+- `reelkit/make_reel.py` — whole pipeline (whisper alignment, pause trimming, photos, animation, captions, music, mix).
+- `reelkit/music.py out.wav seconds hit1,hit2,... seed` — original cinematic beat; change `music_seed` daily.
+- Render takes ~4–5 minutes per 50-second reel.
