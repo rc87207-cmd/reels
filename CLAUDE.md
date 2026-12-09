@@ -7,6 +7,7 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 ## Fixed rules from Rohit
 - **Every reel uses Rohit's own recorded voice.** Never use a computer/TTS voice, never imitate or clone his voice.
 - 3 reels a day, posted at **8:00, 13:00 and 19:00 IST**.
+- **Every reel is also posted as a Story** right after the reel (Windsor action `create_story`, same video_url; stories must be 3–60 s, so keep reels under 60 s).
 - Make them as attractive as possible: real high-quality photos behind every section, animation, word-by-word captions,
   cinematic background music (original, made by `reelkit/music.py` — never copyrighted songs).
 - Remove hesitations/long pauses from his recording (make_reel.py does this automatically).
@@ -37,7 +38,8 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 6. Send the 3 reels to Rohit for a look.
 7. Create 3 one-shot scheduled tasks (run_once_at next day 08:00, 13:00, 19:00 `[Asia/Kolkata]`), each with a
    standalone prompt: call Windsor `execute_action` connector `instagram`, account `17841474775637019`,
-   action `create_video_post`, params `{video_url, caption, share_to_feed: true}`; then confirm it is live and notify Rohit.
+   action `create_video_post`, params `{video_url, caption, share_to_feed: true, thumb_offset: 2000}`; then
+   `create_story` with `{video_url}` (same file); then confirm both are live and notify Rohit.
    If a slot time has already passed when the reels are ready, post that reel right away instead.
 
 ## Finding photos
