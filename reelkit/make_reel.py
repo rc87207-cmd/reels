@@ -201,15 +201,45 @@ def main(spec_path):
     random.seed(spec.get("music_seed", 1))
 
     # --- audio
-    a, sr = load_voice(spec["voice"], work)
-    wh = transcribe(work)
     script = spec["script"]
-    swords = script.split()
-    times = align(swords, wh)
-    send = [times[i][1] for i, w in enumerate(swords) if re.search(r"[।?!.]$", w)]
-    TOTAL, mp = tighten(a, sr, work, send)
-    times = [[mp(s), mp(e)] for s, e in times]
-    TOTAL = round(TOTAL + 0.2, 2)
+    TEXT_MODE = not spec.get("voice")
+    if not TEXT_MODE:
+        a, sr = load_voice(spec["voice"], work)
+        wh = transcribe(work)
+        swords = script.split()
+        times = align(swords, wh)
+        send = [times[i][1] for i, w in enumerate(swords) if re.search(r"[।?!.]$", w)]
+        TOTAL, mp = tighten(a, sr, work, send)
+        times = [[mp(s), mp(e)] for s, e in times]
+        TOTAL = round(TOTAL + 0.2, 2)
+    else:
+        # no recording: optional real intro clip of Rohit, then the script shown as timed text with music
+        intro = spec.get("intro_voice"); intro_text = spec.get("intro_text", "")
+        t = 0.0; times = []; swords = []
+        if intro:
+            ip = intro if os.path.isabs(intro) else os.path.join(REPO, intro)
+            run(f'ffmpeg -loglevel error -y -i "{ip}" -ac 1 -ar 48000 "{work}/mono.wav"')
+            idur = float(subprocess.run(f'ffprobe -v error -show_entries format=duration -of csv=p=0 "{work}/mono.wav"',
+                                        shell=True, capture_output=True, text=True).stdout)
+            iw = intro_text.split()
+            for k, w in enumerate(iw):
+                times.append([0.2 + (idur - 0.4) * k / len(iw), 0.2 + (idur - 0.4) * (k + 1) / len(iw)]); swords.append(w)
+            t = idur + 0.3
+        rate = float(spec.get("seconds_per_word", 0.40))
+        for w in script.split():
+            d = rate * (1.0 + 0.04 * max(0, len(w) - 5))
+            times.append([t, t + d]); swords.append(w); t += d
+            if re.search(r"[।?!]$", w): t += 0.45
+            elif re.search(r"[,:;]$", w): t += 0.2
+        TOTAL = round(t + 0.8, 2)
+        script = " ".join(swords)
+        sr = 48000
+        n = int(TOTAL * sr); a = np.zeros(n, dtype=np.int16)
+        if intro:
+            w_ = wave.open(f"{work}/mono.wav"); ia = np.frombuffer(w_.readframes(w_.getnframes()), dtype=np.int16)
+            a[:min(n, len(ia))] = ia[:n]
+        with wave.open(f"{work}/tight.wav", "w") as o:
+            o.setnchannels(1); o.setsampwidth(2); o.setframerate(sr); o.writeframes(a.tobytes())
 
     # --- captions: chunks of <=4 words, break after punctuation
     chunks, cur = [], []
@@ -358,12 +388,15 @@ def main(spec_path):
     os.replace(tmp, f"{work}/video.mp4")
 
     # --- audio mix
-    run(f'ffmpeg -loglevel error -y -i "{work}/tight.wav" -af "highpass=f=80,afftdn=nf=-25,'
-        f'acompressor=threshold=-20dB:ratio=3:attack=5:release=100,loudnorm=I=-15:TP=-1.5:LRA=9" -ar 44100 -ac 2 "{work}/voice.wav"')
+    if TEXT_MODE:
+        run(f'ffmpeg -loglevel error -y -i "{work}/tight.wav" -af "highpass=f=80,afftdn=nf=-25,volume=2.2,alimiter=limit=0.9" -ar 44100 -ac 2 "{work}/voice.wav"')
+    else:
+        run(f'ffmpeg -loglevel error -y -i "{work}/tight.wav" -af "highpass=f=80,afftdn=nf=-25,'
+            f'acompressor=threshold=-20dB:ratio=3:attack=5:release=100,loudnorm=I=-15:TP=-1.5:LRA=9" -ar 44100 -ac 2 "{work}/voice.wav"')
     hits = ",".join(f"{a0:.2f}" for a0, _ in S)
     run(f'python3 "{HERE}/music.py" "{work}/music.wav" {TOTAL} {hits} {spec.get("music_seed", 1)}')
     run(f'ffmpeg -loglevel error -y -i "{work}/voice.wav" -i "{work}/music.wav" -filter_complex '
-        f'"[0]asplit=2[v][sc];[1]volume=0.55[m];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];'
+        f'"[0]asplit=2[v][sc];[1]volume={0.95 if TEXT_MODE else 0.55}[m];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];'
         f'[v][md]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]" -map "[a]" "{work}/mix.wav"')
     run(f'ffmpeg -loglevel error -y -i "{work}/video.mp4" -i "{work}/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k '
         f'-shortest -movflags +faststart "{work}/final_tmp.mp4"')

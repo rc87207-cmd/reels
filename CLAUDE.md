@@ -17,6 +17,16 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
   Never invent case names, sections or dates.
 - Talk to Rohit in simple Hinglish. He is not technical: give step-by-step, short instructions.
 
+## If Rohit does not send recordings (his instruction, 9 Dec 2026)
+Rohit cannot always record. Then still post the reels, in **text mode**: same script shown as animated word-by-word
+text with photos and music (louder), starting with a real clip of Rohit's own voice:
+`"voice": null, "intro_voice": "assets/voice/intro_namaste_only.wav", "intro_text": "नमस्कार दोस्तों"`
+(for news reels you may use `assets/voice/intro_namaskar.wav` + `"intro_text": "नमस्कार दोस्तों, आज की ताज़ा खबर।"`).
+Never generate, clone or imitate his voice for anything he did not actually record.
+File naming: build the text version as `YYYY-MM-DD-HHMM-topic-text.mp4` in advance; if his recording arrives,
+build `YYYY-MM-DD-HHMM-topic-voice.mp4`. Posting tasks post the -voice file if it exists on jsDelivr, else -text.
+Avoid symbols like ➜ ✗ ● ✓ in card text (the font has no glyph → empty box); use words or • only.
+
 ## Daily workflow (the evening scheduled task)
 1. `git clone` this repo (if not present) and run `bash reelkit/setup.sh`.
 2. Research and write **3 scripts** for tomorrow (each 35–55 seconds when read, ~90–130 words):
@@ -25,19 +35,22 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
    - 19:00 — another news item or a law-student topic (landmark judgment, maxim, exam/judiciary tip).
    Each script starts with a hook line, ends with "ऐसी ही कानूनी जानकारी के लिए फॉलो करें, रोहित टेक लीगल।"
    Write in Devanagari, short sentences, end sentences with । or ?
-3. Send the 3 scripts to Rohit (SendUserMessage + PushNotification) and ask him to record each as a separate
+3. Immediately build the 3 **text-mode** reels (see above), push them, and create the 3 posting tasks for tomorrow
+   (step 7) so posting happens even if Rohit never records.
+   Then send the 3 scripts to Rohit (SendUserMessage + PushNotification) and ask him to record each as a separate
    WhatsApp voice note and attach them in that chat, in order (Reel 1, 2, 3).
 4. When recordings arrive: for each, write a spec JSON (see `reelkit/example-spec.json`) — sections every 5–9 seconds,
    each with a strong photo and a short card (2–4 lines). Then:
    `STILLS=1,10,20,30 python3 reelkit/make_reel.py spec.json` → look at the stills → full render
    `python3 reelkit/make_reel.py spec.json`.
-5. Copy each final mp4 into the repo root as `YYYY-MM-DD-slot-topic.mp4`, commit and push
+5. Copy each final mp4 into the repo root as `YYYY-MM-DD-HHMM-topic-voice.mp4` (or `-text.mp4`), commit and push
    (`git -c push.negotiate=true push`). Public URL for Instagram:
    `https://cdn.jsdelivr.net/gh/rc87207-cmd/reels@main/<file>.mp4` (check it returns `content-type: video/mp4`).
    jsDelivr caches `@main` — if a file with the same name changed, use a new file name.
 6. Send the 3 reels to Rohit for a look.
 7. Create 3 one-shot scheduled tasks (run_once_at next day 08:00, 13:00, 19:00 `[Asia/Kolkata]`), each with a
-   standalone prompt: call Windsor `execute_action` connector `instagram`, account `17841474775637019`,
+   standalone prompt: first `curl -sI` the jsDelivr URL of the `-voice.mp4` file; if it returns 200 + video/mp4 use it,
+   otherwise use the `-text.mp4` URL. Then call Windsor `execute_action` connector `instagram`, account `17841474775637019`,
    action `create_video_post`, params `{video_url, caption, share_to_feed: true, thumb_offset: 2000}`; then
    `create_story` with `{video_url}` (same file); then confirm both are live and notify Rohit.
    If a slot time has already passed when the reels are ready, post that reel right away instead.

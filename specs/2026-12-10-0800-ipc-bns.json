@@ -1,0 +1,159 @@
+{
+ "voice": null,
+ "intro_voice": "assets/voice/intro_namaste_only.wav",
+ "intro_text": "नमस्कार दोस्तों",
+ "out": "/home/claude/work/ipc/reel.mp4",
+ "badge": "BNS UPDATE",
+ "music_seed": 3,
+ "lower_third": [
+  "IPC से BNS: 6 ज़रूरी धाराएं",
+  "भारतीय न्याय संहिता, 2023"
+ ],
+ "script": "IPC ख़त्म हो चुकी है, अब BNS लागू है। ये 6 धाराएं याद कर लीजिए। हत्या: पहले 302, अब 103। हत्या का प्रयास: पहले 307, अब 109। धोखाधड़ी: पहले 420, अब 318(4)। आपराधिक न्यासभंग: पहले 406, अब 316। बलात्कार: पहले 376, अब 64। पति या ससुराल द्वारा क्रूरता: पहले 498A, अब 85। वीडियो सेव कर लीजिए, और ऐसी ही जानकारी के लिए फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "नमस्कार दोस्तों",
+   "photo": "assets/photos/law-library.jpg",
+   "card": [
+    [
+     "IPC ख़त्म, अब BNS लागू",
+     "kicker"
+    ],
+    [
+     "ये 6 धाराएं",
+     "title"
+    ],
+    [
+     "याद कर लीजिए",
+     "accent"
+    ]
+   ]
+  },
+  {
+   "at": "हत्या: पहले 302,",
+   "photo": "assets/photos/gavel-dark.jpg",
+   "card": [
+    [
+     "हत्या",
+     "kicker"
+    ],
+    [
+     "पहले IPC 302",
+     "title"
+    ],
+    [
+     "अब BNS 103",
+     "accent"
+    ]
+   ]
+  },
+  {
+   "at": "हत्या का प्रयास:",
+   "photo": "assets/photos/court-pillars.jpg",
+   "card": [
+    [
+     "हत्या का प्रयास",
+     "kicker"
+    ],
+    [
+     "पहले IPC 307",
+     "title"
+    ],
+    [
+     "अब BNS 109",
+     "accent"
+    ]
+   ]
+  },
+  {
+   "at": "धोखाधड़ी: पहले",
+   "photo": "assets/photos/signing-paper-desk.jpg",
+   "card": [
+    [
+     "धोखाधड़ी (चीटिंग)",
+     "kicker"
+    ],
+    [
+     "पहले IPC 420",
+     "title"
+    ],
+    [
+     "अब BNS 318(4)",
+     "accent"
+    ]
+   ]
+  },
+  {
+   "at": "आपराधिक न्यासभंग:",
+   "photo": "assets/photos/signing-document.jpg",
+   "card": [
+    [
+     "आपराधिक न्यासभंग",
+     "kicker"
+    ],
+    [
+     "पहले IPC 406",
+     "title"
+    ],
+    [
+     "अब BNS 316",
+     "accent"
+    ]
+   ]
+  },
+  {
+   "at": "बलात्कार: पहले",
+   "photo": "assets/photos/lady-justice.jpg",
+   "card": [
+    [
+     "बलात्कार",
+     "kicker"
+    ],
+    [
+     "पहले IPC 376",
+     "title"
+    ],
+    [
+     "अब BNS 64",
+     "accent"
+    ]
+   ]
+  },
+  {
+   "at": "पति या ससुराल",
+   "photo": "assets/photos/lady-justice-2.jpg",
+   "card": [
+    [
+     "पति/ससुराल द्वारा क्रूरता",
+     "kicker"
+    ],
+    [
+     "पहले IPC 498A",
+     "title"
+    ],
+    [
+     "अब BNS 85",
+     "accent"
+    ]
+   ]
+  },
+  {
+   "at": "वीडियो सेव कर",
+   "photo": "assets/photos/gavel-white.jpg",
+   "card": [
+    [
+     "Save करें • Share करें",
+     "kicker"
+    ],
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ]
+   ]
+  }
+ ]
+}

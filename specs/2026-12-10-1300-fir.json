@@ -1,0 +1,19 @@
+{
+ "voice": null,
+ "intro_voice": "assets/voice/intro_namaskar.wav",
+ "intro_text": "नमस्कार दोस्तों, आज की ताज़ा खबर।",
+ "out": "/home/claude/work/fir/reel.mp4",
+ "badge": "आपका अधिकार",
+ "music_seed": 2,
+ "lower_third": ["FIR दर्ज कराने का कानूनी रास्ता", "BNSS धारा 173 • 173(4) • 175(3)"],
+ "script": "क्या पुलिस आपकी FIR लिखने से मना कर रही है? तो ये जान लीजिए। संज्ञेय अपराध की सूचना मिलने पर पुलिस को FIR दर्ज करनी ही होगी। ये BNSS की धारा 173 में लिखा है। आप किसी भी थाने में ज़ीरो FIR करवा सकते हैं, और ई-FIR भी दे सकते हैं। थानाधिकारी फिर भी मना करे, तो धारा 173(4) में SP को लिखित शिकायत भेजिए। वहां भी सुनवाई न हो, तो धारा 175(3) में मजिस्ट्रेट के पास प्रार्थना पत्र लगाइए। सुप्रीम कोर्ट ललिता कुमारी केस में कह चुका है कि संज्ञेय अपराध में FIR दर्ज करना अनिवार्य है। ऐसी ही कानूनी जानकारी के लिए फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {"at": "नमस्कार दोस्तों,", "photo": "assets/photos/court-pillars.jpg", "card": [["पुलिस FIR नहीं लिख रही?","kicker"],["ये 3 कानूनी","title"],["रास्ते जानिए","accent"]]},
+  {"at": "संज्ञेय अपराध की सूचना", "photo": "assets/photos/signing-paper-desk.jpg", "card": [["BNSS धारा 173","kicker"],["FIR दर्ज करना","title"],["पुलिस की ज़िम्मेदारी","accent"]]},
+  {"at": "आप किसी भी थाने", "photo": "assets/photos/signing-document.jpg", "card": [["रास्ता 1","kicker"],["ज़ीरो FIR","title"],["या ई-FIR","accent"]]},
+  {"at": "थानाधिकारी फिर भी", "photo": "assets/photos/gavel-white.jpg", "card": [["रास्ता 2 • धारा 173(4)","kicker"],["SP को","title"],["लिखित शिकायत","accent"]]},
+  {"at": "वहां भी सुनवाई", "photo": "assets/photos/gavel-dark.jpg", "card": [["रास्ता 3 • धारा 175(3)","kicker"],["मजिस्ट्रेट के पास","title"],["प्रार्थना पत्र","accent"]]},
+  {"at": "सुप्रीम कोर्ट ललिता", "photo": "assets/photos/lady-justice-2.jpg", "card": [["ललिता कुमारी केस","kicker"],["संज्ञेय अपराध में FIR","title"],["अनिवार्य","green"]]},
+  {"at": "ऐसी ही कानूनी", "photo": "assets/photos/law-library.jpg", "card": [["Follow करें","title"],["@rohit_tec_legal","handle"],["रोज़ की कानूनी जानकारी","body"]]}
+ ]
+}
