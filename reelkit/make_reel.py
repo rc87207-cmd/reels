@@ -368,7 +368,20 @@ def main(spec_path):
     run(f'ffmpeg -loglevel error -y -i "{work}/video.mp4" -i "{work}/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k '
         f'-shortest -movflags +faststart "{work}/final_tmp.mp4"')
     os.replace(f"{work}/final_tmp.mp4", out)
-    print("OK", out, TOTAL)
+    fit_size(out, work, TOTAL)
+    print("OK", out, TOTAL, os.path.getsize(out) // 1024, "KB")
+
+def fit_size(out, work, dur, limit_mb=18.5):
+    """jsDelivr serves GitHub files only up to 20 MB -> two-pass re-encode to fit"""
+    if os.path.getsize(out) <= limit_mb * 1024 * 1024: return
+    vk = int(limit_mb * 8192 / dur - 170)
+    run(f'cd "{work}" && ffmpeg -loglevel error -y -i "{out}" -c:v libx264 -preset slow -b:v {vk}k -pass 1 -an -f null /dev/null && '
+        f'ffmpeg -loglevel error -y -i "{out}" -c:v libx264 -preset slow -b:v {vk}k -pass 2 -c:a copy -movflags +faststart "{work}/fit.mp4"')
+    os.replace(f"{work}/fit.mp4", out)
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "--fit":
+        p_ = sys.argv[2]; d_ = float(subprocess.run(f'ffprobe -v error -show_entries format=duration -of csv=p=0 "{p_}"', shell=True, capture_output=True, text=True).stdout)
+        os.makedirs(p_ + ".fitwork", exist_ok=True); fit_size(p_, p_ + ".fitwork", d_); print(os.path.getsize(p_) // 1024, "KB")
+    else:
+        main(sys.argv[1])
