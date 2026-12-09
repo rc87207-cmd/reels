@@ -55,7 +55,8 @@ Avoid symbols like ➜ ✗ ● ✓ in card text (the font has no glyph → empty
 5. Copy each final mp4 into the repo root as `YYYY-MM-DD-HHMM-topic-voice.mp4` (or `-text.mp4`), commit and push
    (`git -c push.negotiate=true push`). Public URL for Instagram:
    `https://cdn.jsdelivr.net/gh/rc87207-cmd/reels@main/<file>.mp4` (check it returns `content-type: video/mp4`).
-   jsDelivr caches `@main` — if a file with the same name changed, use a new file name.
+   jsDelivr caches `@main` — if a file with the same name changed, use a new file name. If a fresh file keeps
+   returning 403, purge it: `curl -s https://purge.jsdelivr.net/gh/rc87207-cmd/reels@main/<file>.mp4`, then re-check.
 6. Send the 3 reels to Rohit for a look.
 7. Create 3 one-shot scheduled tasks (run_once_at next day 08:00, 13:00, 19:00 `[Asia/Kolkata]`), each with a
    standalone prompt: first `curl -sI` the jsDelivr URL of the `-voice.mp4` file; if it returns 200 + video/mp4 use it,
