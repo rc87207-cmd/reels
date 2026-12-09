@@ -1,20 +1,179 @@
 {
- "voice": null,
- "intro_voice": "assets/voice/intro_namaste_only.wav",
- "intro_text": "नमस्कार दोस्तों",
- "out": "/home/claude/work/chq/reel.mp4",
+ "voice": "tts:hm_psi",
+ "out": "/home/claude/work/today/chq.mp4",
  "badge": "LAW TIP",
  "music_seed": 4,
- "lower_third": ["चेक बाउंस: पूरी प्रक्रिया", "NI Act धारा 138"],
+ "lower_third": [
+  "चेक बाउंस: पूरी प्रक्रिया",
+  "NI Act धारा 138"
+ ],
  "script": "आपका चेक बाउंस हो गया? घबराइए मत, कानून आपके साथ है। चेक बाउंस का मामला NI Act की धारा 138 में आता है। बैंक से चेक लौटने की सूचना मिलने के 30 दिन के अंदर, लीगल नोटिस भेजिए। नोटिस मिलने के बाद भुगतान के लिए 15 दिन मिलते हैं। पैसा नहीं मिला, तो अगले एक महीने के अंदर कोर्ट में परिवाद दायर कीजिए। सज़ा: दो साल तक की जेल, या चेक की रकम का दोगुना जुर्माना, या दोनों। ध्यान रखें, चेक तीन महीने के अंदर ही बैंक में लगाएं। ऐसी ही कानूनी जानकारी के लिए फॉलो करें, रोहित टेक लीगल।",
  "sections": [
-  {"at": "नमस्कार दोस्तों", "photo": "assets/photos/signing-paper-desk.jpg", "card": [["चेक बाउंस हो गया?","kicker"],["घबराइए मत,","title"],["कानून आपके साथ","accent"]]},
-  {"at": "चेक बाउंस का मामला", "photo": "assets/photos/law-library.jpg", "card": [["कानून","kicker"],["NI Act","title"],["धारा 138","accent"]]},
-  {"at": "बैंक से चेक", "photo": "assets/photos/signing-document.jpg", "card": [["स्टेप 1","kicker"],["30 दिन में","title"],["लीगल नोटिस","accent"]]},
-  {"at": "नोटिस मिलने के", "photo": "assets/photos/court-pillars.jpg", "card": [["स्टेप 2","kicker"],["भुगतान के लिए","title"],["15 दिन","accent"]]},
-  {"at": "पैसा नहीं मिला,", "photo": "assets/photos/gavel-white.jpg", "card": [["स्टेप 3","kicker"],["1 महीने में","title"],["कोर्ट में परिवाद","accent"]]},
-  {"at": "सज़ा: दो साल", "photo": "assets/photos/gavel-dark.jpg", "card": [["सज़ा","kicker"],["2 साल तक जेल","title"],["या दोगुना जुर्माना","accent"]]},
-  {"at": "ध्यान रखें, चेक", "photo": "assets/photos/lady-justice.jpg", "card": [["ध्यान रखें","kicker"],["चेक की वैधता","title"],["3 महीने","green"]]},
-  {"at": "ऐसी ही कानूनी", "photo": "assets/photos/supreme-court-building.jpg", "card": [["Follow करें","title"],["@rohit_tec_legal","handle"],["रोज़ की कानूनी जानकारी","body"]]}
- ]
+  {
+   "at": "आपका चेक",
+   "photo": "assets/photos/signing-paper-desk.jpg",
+   "card": [
+    [
+     "चेक बाउंस हो गया?",
+     "kicker"
+    ],
+    [
+     "घबराइए मत,",
+     "title"
+    ],
+    [
+     "कानून आपके साथ",
+     "accent"
+    ]
+   ],
+   "emoji": "💸"
+  },
+  {
+   "at": "चेक बाउंस का मामला",
+   "photo": "assets/photos/law-library.jpg",
+   "card": [
+    [
+     "कानून",
+     "kicker"
+    ],
+    [
+     "NI Act",
+     "title"
+    ],
+    [
+     "धारा 138",
+     "accent"
+    ]
+   ],
+   "emoji": "📘"
+  },
+  {
+   "at": "बैंक से चेक",
+   "photo": "assets/photos/signing-document.jpg",
+   "card": [
+    [
+     "स्टेप 1",
+     "kicker"
+    ],
+    [
+     "30 दिन में",
+     "title"
+    ],
+    [
+     "लीगल नोटिस",
+     "accent"
+    ]
+   ],
+   "emoji": "📮"
+  },
+  {
+   "at": "नोटिस मिलने के",
+   "photo": "assets/photos/court-pillars.jpg",
+   "card": [
+    [
+     "स्टेप 2",
+     "kicker"
+    ],
+    [
+     "भुगतान के लिए",
+     "title"
+    ],
+    [
+     "15 दिन",
+     "accent"
+    ]
+   ],
+   "emoji": "⏳"
+  },
+  {
+   "at": "पैसा नहीं मिला,",
+   "photo": "assets/photos/gavel-white.jpg",
+   "card": [
+    [
+     "स्टेप 3",
+     "kicker"
+    ],
+    [
+     "1 महीने में",
+     "title"
+    ],
+    [
+     "कोर्ट में परिवाद",
+     "accent"
+    ]
+   ],
+   "emoji": "🏛️"
+  },
+  {
+   "at": "सज़ा: दो साल",
+   "photo": "assets/photos/gavel-dark.jpg",
+   "card": [
+    [
+     "सज़ा",
+     "kicker"
+    ],
+    [
+     "2 साल तक जेल",
+     "title"
+    ],
+    [
+     "या दोगुना जुर्माना",
+     "accent"
+    ]
+   ],
+   "emoji": "⛓️"
+  },
+  {
+   "at": "ध्यान रखें, चेक",
+   "photo": "assets/photos/lady-justice.jpg",
+   "card": [
+    [
+     "ध्यान रखें",
+     "kicker"
+    ],
+    [
+     "चेक की वैधता",
+     "title"
+    ],
+    [
+     "3 महीने",
+     "green"
+    ]
+   ],
+   "emoji": "⏰"
+  },
+  {
+   "at": "ऐसी ही कानूनी",
+   "photo": "assets/photos/supreme-court-building.jpg",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "रोज़ की कानूनी जानकारी",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ],
+ "badge_emoji": "💸",
+ "hook": {
+  "lines": [
+   [
+    "चेक बाउंस",
+    "white"
+   ],
+   [
+    "हो गया?",
+    "yellow"
+   ]
+  ],
+  "emoji": "💸"
+ }
 }

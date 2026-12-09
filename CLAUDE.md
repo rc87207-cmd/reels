@@ -5,7 +5,14 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 (connector `instagram`, action `create_video_post`).
 
 ## Fixed rules from Rohit
-- **Every reel uses Rohit's own recorded voice.** Never use a computer/TTS voice, never imitate or clone his voice.
+- **Voice priority (Rohit, 9 Dec 2026):** 1) Rohit's own recording if he sends one; 2) otherwise a **narrator voice**
+  (Kokoro Hindi `tts:hm_psi`, Apache-2.0, clearly a different person — NOT Rohit); text mode only if narration fails.
+  Never imitate or clone Rohit's voice. Reels with the narrator voice are posted with `is_ai_generated: true`
+  (Instagram AI label) and the credit line says "AI voice" (make_reel.py does this; see `<out>.meta.json`).
+- **Retention style:** first 2–4 s = big hook text (question/shock line) with emoji + impact sound; then cards that
+  change every 4–7 s with different transitions, gold "sticker" pop-ups for every number/section, word-by-word
+  captions, camera shake on hits, follow-button tap animation at the end, flash at the very end so the loop restarts.
+  Scripts should open with the hook sentence directly (no "नमस्कार" first) and keep reels 30–55 s.
 - 3 reels a day, posted at **8:00, 13:00 and 19:00 IST**.
 - **Every reel is also posted as a Story** right after the reel (Windsor action `create_story`, same video_url; stories must be 3–60 s, so keep reels under 60 s).
 - Make them as attractive as possible: real high-quality photos behind every section, animation, word-by-word captions,
@@ -18,13 +25,15 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 - Talk to Rohit in simple Hinglish. He is not technical: give step-by-step, short instructions.
 
 ## If Rohit does not send recordings (his instruction, 9 Dec 2026)
-Rohit cannot always record. Then still post the reels, in **text mode**: same script shown as animated word-by-word
-text with photos and music (louder), starting with a real clip of Rohit's own voice:
+Rohit cannot always record. Then build the reel with the **narrator voice**: spec `"voice": "tts:hm_psi"`
+(other male voice: `tts:hm_omega`; female: `tts:hf_alpha`). Add `"hook": {"lines": [["…","white"],["…","yellow"]], "emoji": "🚨"}`,
+`"badge_emoji"`, and an `"emoji"` per section (see specs/). Name it `YYYY-MM-DD-HHMM-topic-ai.mp4`.
+Last-resort **text mode** (no narration): same script as animated text, starting with a real clip of Rohit's own voice:
 `"voice": null, "intro_voice": "assets/voice/intro_namaste_only.wav", "intro_text": "नमस्कार दोस्तों"`
 (for news reels you may use `assets/voice/intro_namaskar.wav` + `"intro_text": "नमस्कार दोस्तों, आज की ताज़ा खबर।"`).
 Never generate, clone or imitate his voice for anything he did not actually record.
 File naming: build the text version as `YYYY-MM-DD-HHMM-topic-text.mp4` in advance; if his recording arrives,
-build `YYYY-MM-DD-HHMM-topic-voice.mp4`. Posting tasks post the -voice file if it exists on jsDelivr, else -text.
+build `YYYY-MM-DD-HHMM-topic-voice.mp4`. Posting tasks post -voice if it exists on jsDelivr, else -ai (with is_ai_generated true), else -text.
 Avoid symbols like ➜ ✗ ● ✓ in card text (the font has no glyph → empty box); use words or • only.
 
 ## Daily workflow (the evening scheduled task)
@@ -35,7 +44,7 @@ Avoid symbols like ➜ ✗ ● ✓ in card text (the font has no glyph → empty
    - 19:00 — another news item or a law-student topic (landmark judgment, maxim, exam/judiciary tip).
    Each script starts with a hook line, ends with "ऐसी ही कानूनी जानकारी के लिए फॉलो करें, रोहित टेक लीगल।"
    Write in Devanagari, short sentences, end sentences with । or ?
-3. Immediately build the 3 **text-mode** reels (see above), push them, and create the 3 posting tasks for tomorrow
+3. Immediately build the 3 **narrator-voice (-ai)** reels (see above), push them, and create the 3 posting tasks for tomorrow
    (step 7) so posting happens even if Rohit never records.
    Then send the 3 scripts to Rohit (SendUserMessage + PushNotification) and ask him to record each as a separate
    WhatsApp voice note and attach them in that chat, in order (Reel 1, 2, 3).
@@ -50,7 +59,7 @@ Avoid symbols like ➜ ✗ ● ✓ in card text (the font has no glyph → empty
 6. Send the 3 reels to Rohit for a look.
 7. Create 3 one-shot scheduled tasks (run_once_at next day 08:00, 13:00, 19:00 `[Asia/Kolkata]`), each with a
    standalone prompt: first `curl -sI` the jsDelivr URL of the `-voice.mp4` file; if it returns 200 + video/mp4 use it,
-   otherwise use the `-text.mp4` URL. Then call Windsor `execute_action` connector `instagram`, account `17841474775637019`,
+   otherwise the `-ai.mp4` (then add `is_ai_generated: true`), otherwise `-text.mp4`. Then call Windsor `execute_action` connector `instagram`, account `17841474775637019`,
    action `create_video_post`, params `{video_url, caption, share_to_feed: true, thumb_offset: 2000}`; then
    `create_story` with `{video_url}` (same file); then confirm both are live and notify Rohit.
    If a slot time has already passed when the reels are ready, post that reel right away instead.

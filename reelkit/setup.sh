@@ -9,3 +9,8 @@ if [ ! -f /tmp/fonts/NotoSansDevanagari/full/ttf/NotoSansDevanagari-Black.ttf ];
 fi
 python3 -c "from PIL import features; assert features.check('raqm'), 'Pillow needs raqm for Hindi'"
 echo "reelkit ready"
+pip install -q --break-system-packages kokoro-onnx soundfile scipy >/dev/null 2>&1 || true
+mkdir -p /tmp/kokoro
+[ -f /tmp/kokoro/kokoro-v1.0.onnx ] || curl -sL -o /tmp/kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+[ -f /tmp/kokoro/voices-v1.0.bin ] || curl -sL -o /tmp/kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+echo "narrator voice ready"
