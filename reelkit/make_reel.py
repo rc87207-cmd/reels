@@ -53,7 +53,7 @@ def transcribe(work):
     from faster_whisper import WhisperModel
     a = np.fromfile(f"{work}/a16.raw", dtype=np.float32)
     m = WhisperModel("medium", device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(a, language="hi", word_timestamps=True, beam_size=5)
+    segs, _ = m.transcribe(a, language="hi", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
     words = []
     for s in segs:
         for w in s.words:
