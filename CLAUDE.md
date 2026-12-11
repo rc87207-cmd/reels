@@ -29,6 +29,13 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
   add the author to the credit line) or Unsplash. Fall back to a generic Unsplash photo only when nothing real exists.
   Never use photos or video of real people (accused, politicians, celebrities), and never news-channel / agency photos
   or video clips (copyrighted).
+- **Reel structure (Rohit, 11 Dec 2026) — every reel ~30 s (65–75 Hindi words), built so the viewer cannot leave:**
+  0–3 s: dangerous/shocking HOOK line that stops the scroll (also the big hook text) •
+  3–8 s: raise a QUESTION / open loop ("पर असली सवाल ये है…", "आगे जो हुआ वो चौंका देगा") •
+  8–20 s: the real information (facts, fast cards) •
+  20–26 s: the single MOST IMPORTANT point (the twist/verdict/takeaway) •
+  26–30 s: memorable ending that loops back to the hook + follow line.
+  Hold back the answer to the hook until 20–26 s; cut every filler word; one section/card per beat.
 - **Every reel is also posted as a Story** right after the reel (Windsor action `create_story`, same video_url; stories must be 3–60 s, so keep reels under 60 s).
 - Make them as attractive as possible: real high-quality photos behind every section, animation, word-by-word captions,
   cinematic background music (original, made by `reelkit/music.py` — never copyrighted songs).
