@@ -14,3 +14,10 @@ mkdir -p /tmp/kokoro
 [ -f /tmp/kokoro/kokoro-v1.0.onnx ] || curl -sL -o /tmp/kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 [ -f /tmp/kokoro/voices-v1.0.bin ] || curl -sL -o /tmp/kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 echo "narrator voice ready"
+# smooth native-Hindi narrator (Piper, IndicTTS "Hindi Mono Male" data, IITM licence: royalty-free, derivative works distributable)
+pip install -q --break-system-packages piper-tts >/dev/null 2>&1 || true
+mkdir -p ~/.cache/piper
+for ext in onnx onnx.json; do
+  [ -f ~/.cache/piper/hi_IN-rohan-medium.$ext ] || curl -sfL -o ~/.cache/piper/hi_IN-rohan-medium.$ext "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.$ext"
+done
+echo "piper narrator ready"

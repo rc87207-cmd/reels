@@ -25,7 +25,7 @@
  "sections": [
   {
    "at": "गिरफ्तारी के बाद",
-   "photo": "assets/photos/court-pillars.jpg",
+   "photo": "https://images.unsplash.com/photo-1637519943275-8b29d6f49f47",
    "card": [
     [
      "आज की बड़ी खबर",
@@ -63,7 +63,7 @@
   },
   {
    "at": "आरोपी को गिरफ्तारी",
-   "photo": "assets/photos/signing-paper-desk.jpg",
+   "photo": "https://images.unsplash.com/photo-1521785241181-092e2c5d2f4c",
    "card": [
     [
      "क्या हुआ था?",
@@ -105,7 +105,7 @@
   },
   {
    "at": "बाद के रिमांड",
-   "photo": "assets/photos/lady-justice-2.jpg",
+   "photo": "https://images.unsplash.com/photo-1771240550737-1a1c81bfadf0",
    "card": [
     [
      "बाद की रिमांड से",

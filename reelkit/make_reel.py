@@ -562,7 +562,8 @@ def main(spec_path):
                 if c0 - 0.05 <= t < c1 + 0.08 and t < CTA0 + 0.2 or (c0 - 0.05 <= t < c1 + 0.08 and ch_[0] >= len(swords) - 12):
                     sprs = []
                     for i in ch_:
-                        now = times[i][0] - 0.03 <= t < times[i][1] + 0.03 or (t >= times[i][1] and i == ch_[-1])
+                        nxt = times[i + 1][0] - 0.03 if (i + 1 < len(times) and i != ch_[-1]) else 1e9
+                        now = times[i][0] - 0.03 <= t < nxt
                         sp = wsprite(i, "now" if now else "rest")
                         if now: sp = sp.resize((int(sp.width * 1.06), int(sp.height * 1.06)), Image.BILINEAR)
                         sprs.append(sp)

@@ -25,7 +25,7 @@
  "sections": [
   {
    "at": "FIR में धारा",
-   "photo": "assets/photos/gavel-dark.jpg",
+   "photo": "https://images.unsplash.com/photo-1532077795300-c4b487f601f6",
    "card": [
     [
      "हत्या का प्रयास",
@@ -63,7 +63,7 @@
   },
   {
    "at": "पड़ोसियों के झगड़े",
-   "photo": "assets/photos/signing-document.jpg",
+   "photo": "https://images.unsplash.com/photo-1557075831-9227ec7d0097",
    "card": [
     [
      "मामला",
@@ -82,7 +82,7 @@
   },
   {
    "at": "पर हाईकोर्ट",
-   "photo": "assets/photos/court-pillars.jpg",
+   "photo": "https://images.unsplash.com/photo-1543536833-6d65fcc64f66",
    "card": [
     [
      "दिल्ली हाईकोर्ट",

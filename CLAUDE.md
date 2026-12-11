@@ -6,14 +6,20 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 
 ## Fixed rules from Rohit
 - **Voice priority (Rohit, 9 Dec 2026):** 1) Rohit's own recording if he sends one; 2) otherwise a **narrator voice**
-  (Kokoro Hindi `tts:hm_psi`, Apache-2.0, clearly a different person — NOT Rohit); text mode only if narration fails.
+  (**`tts:piper:hi_IN-rohan-medium`** since 11 Dec 2026 — smooth native Hindi, clearly a different person, NOT Rohit;
+  the old Kokoro voices `tts:hm_psi` sounded choppy/"atak atak" to Rohit, don't use them); text mode only if narration fails.
   Never imitate or clone Rohit's voice. Reels with the narrator voice are posted with `is_ai_generated: true`
   (Instagram AI label) and the credit line says "AI voice" (make_reel.py does this; see `<out>.meta.json`).
 - **Retention style:** first 2–4 s = big hook text (question/shock line) with emoji + impact sound; then cards that
   change every 4–7 s with different transitions, gold "sticker" pop-ups for every number/section, word-by-word
   captions, camera shake on hits, follow-button tap animation at the end, flash at the very end so the loop restarts.
   Scripts should open with the hook sentence directly (no "नमस्कार" first) and keep reels 30–55 s.
-- 3 reels a day, posted at **8:00, 13:00 and 19:00 IST**.
+- 3 reels a day, posted at **8:00, 13:00 and 19:00 IST** — ON TIME (Rohit, 11 Dec 2026).
+- **Daily mix (Rohit, 11 Dec 2026):** 8:00 = IPC/BNS/BNSS/BSA law explainer; 13:00 = TRENDING news of the last 1–2 days
+  (any topic, legal angle where there is one); 19:00 = a recent court JUDGMENT (SC/HC, Rajasthan when possible).
+- **Look (Rohit, 11 Dec 2026: old videos "attractive nahi")**: v3 design (dark glass cards, red kicker pill, big yellow
+  captions with highlighted word). Use DIFFERENT topic-relevant Unsplash photos per section every day (e.g. handcuffs,
+  jail corridor, police tape) — not the same few assets/photos. Check stills critically before the full render.
 - **Every reel is also posted as a Story** right after the reel (Windsor action `create_story`, same video_url; stories must be 3–60 s, so keep reels under 60 s).
 - Make them as attractive as possible: real high-quality photos behind every section, animation, word-by-word captions,
   cinematic background music (original, made by `reelkit/music.py` — never copyrighted songs).
@@ -25,8 +31,7 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 - Talk to Rohit in simple Hinglish. He is not technical: give step-by-step, short instructions.
 
 ## If Rohit does not send recordings (his instruction, 9 Dec 2026)
-Rohit cannot always record. Then build the reel with the **narrator voice**: spec `"voice": "tts:hm_psi"`
-(other male voice: `tts:hm_omega`; female: `tts:hf_alpha`). Add `"hook": {"lines": [["…","white"],["…","yellow"]], "emoji": "🚨"}`,
+Rohit cannot always record. Then build the reel with the **narrator voice**: spec `"voice": "tts:piper:hi_IN-rohan-medium"`. Add `"hook": {"lines": [["…","white"],["…","yellow"]], "emoji": "🚨"}`,
 `"badge_emoji"`, and an `"emoji"` per section (see specs/). Name it `YYYY-MM-DD-HHMM-topic-ai.mp4`.
 Last-resort **text mode** (no narration): same script as animated text, starting with a real clip of Rohit's own voice:
 `"voice": null, "intro_voice": "assets/voice/intro_namaste_only.wav", "intro_text": "नमस्कार दोस्तों"`
@@ -38,10 +43,10 @@ Avoid symbols like ➜ ✗ ● ✓ in card text (the font has no glyph → empty
 
 ## Daily workflow (the evening scheduled task)
 1. `git clone` this repo (if not present) and run `bash reelkit/setup.sh`.
-2. Research and write **3 scripts** for tomorrow (each 35–55 seconds when read, ~90–130 words):
-   - 8:00 — law tip / BNS-BNSS-BSA explainer / rights of the public (evergreen).
-   - 13:00 — latest important legal news (Supreme Court / High Court / Rajasthan) from the last 1–2 days.
-   - 19:00 — another news item or a law-student topic (landmark judgment, maxim, exam/judiciary tip).
+2. Research and write **3 scripts** for tomorrow (each 35–55 seconds when read, ~90–115 words):
+   - 8:00 — IPC / BNS / BNSS / BSA explainer (evergreen).
+   - 13:00 — trending news of the last 1–2 days (any topic).
+   - 19:00 — a recent court judgment.
    Each script starts with a hook line, ends with "ऐसी ही कानूनी जानकारी के लिए फॉलो करें, रोहित टेक लीगल।"
    Write in Devanagari, short sentences, end sentences with । or ?
 3. Immediately build the 3 **narrator-voice (-ai)** reels (see above), push them, and create the 3 posting tasks for tomorrow
@@ -66,6 +71,8 @@ Avoid symbols like ➜ ✗ ● ✓ in card text (the font has no glyph → empty
    If a slot time has already passed when the reels are ready, post that reel right away instead.
 
 ## Finding photos
+- Best way: WebSearch `unsplash <topic> photo` with allowed_domains ["unsplash.com"], then WebFetch the returned
+  `unsplash.com/s/photos/<topic>` link and ask for free images.unsplash.com/photo-... URLs (no faces). Preview at w=400 before use.
 - `assets/photos/` has ready, licensed, high-res photos (Supreme Court building, gavels, lady justice, ballot box,
   signing documents, court pillars, law library).
 - More: WebFetch `https://unsplash.com/s/photos/<topic>` and ask for `https://images.unsplash.com/photo-...` URLs
