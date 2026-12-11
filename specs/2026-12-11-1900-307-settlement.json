@@ -1,6 +1,6 @@
 {
- "voice": "tts:hm_psi",
- "out": "/home/claude/work/1211/s307.mp4",
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "out": "/home/claude/work/1211/s307b.mp4",
  "badge": "SUPREME COURT",
  "badge_emoji": "⚖️",
  "music_seed": 7,

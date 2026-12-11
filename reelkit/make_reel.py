@@ -94,9 +94,9 @@ def align(script_words, wh):
         times[i][1] = max(times[i][1] + 0.12, times[i][0] + 0.18)
     return times
 
-def tighten(a, sr, work, sentence_end_times):
+def tighten(a, sr, work, sentence_end_times, gentle=False):
     """shorten pauses/hesitations; returns new audio and time-mapping fn"""
-    log = subprocess.run(f'ffmpeg -i "{work}/mono.wav" -af silencedetect=n=-38dB:d=0.22 -f null -',
+    log = subprocess.run(f'ffmpeg -i "{work}/mono.wav" -af silencedetect=n=-38dB:d={0.45 if gentle else 0.22} -f null -',
                          shell=True, capture_output=True, text=True).stderr
     st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
     en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
@@ -108,7 +108,8 @@ def tighten(a, sr, work, sentence_end_times):
     for s, e in sil:
         if s < 0.01: cuts.append((0, max(0, e - 0.12))); continue
         if e > dur - 0.01: cuts.append((min(dur, s + 0.6), dur)); continue
-        keep = 0.30 if any(s - 0.5 < x < e + 0.3 for x in sentence_end_times) else 0.13
+        if gentle: keep = 0.34                      # narrator: only shorten long gaps, never chop inside sentences
+        else: keep = 0.30 if any(s - 0.5 < x < e + 0.3 for x in sentence_end_times) else 0.13
         if e - s > keep: cuts.append((s + keep / 2, e - keep / 2))
     segs, t = [], 0.0
     for c0, c1 in cuts:
@@ -159,28 +160,44 @@ def paste(im, spr, cx, cy, sc=1.0, al=1.0):
         s = s.copy(); s.putalpha(s.getchannel("A").point(lambda v: int(v * al)))
     im.alpha_composite(s, (int(cx - s.width / 2), int(cy - s.height / 2)))
 
-STY = {"kicker": ("Bold", 54, RED), "title": ("Black", 88, DARK), "accent": ("Black", 96, RED),
-       "green": ("Black", 90, GREEN), "body": ("Bold", 58, DARK), "handle": (None, 70, RED)}
+STY = {"kicker": ("Bold", 50, WHITE), "title": ("Black", 104, WHITE), "accent": ("Black", 112, YEL),
+       "green": ("Black", 104, (120, 235, 140)), "body": ("Bold", 62, WHITE), "handle": (None, 76, YEL)}
 
-def make_card(lines, w=920):
+def make_card(lines, w=1000):
+    """v3 card: red kicker pill on top + big white/yellow text on a dark glass panel with gold rim"""
+    kick = [t for t, st in lines if st == "kicker"]
+    rest = [(t, st) for t, st in lines if st != "kicker"]
     sps = []
-    for txt, st in lines:
+    for txt, st in rest:
         wgt, size, col = STY.get(st, STY["body"])
         fn = fpop("Bold", size) if wgt is None else fdev(wgt, size)
-        sp = sprite_text(txt, fn, col, pad=6)
-        if sp.width > w - 80: sp = sp.resize((w - 80, int(sp.height * (w - 80) / sp.width)), Image.LANCZOS)
+        sp = sprite_text(txt, fn, col, pad=6, stroke=3, sf=(0, 0, 0))
+        if sp.width > w - 90: sp = sp.resize((w - 90, int(sp.height * (w - 90) / sp.width)), Image.LANCZOS)
         sps.append(sp)
-    h = sum(s.height for s in sps) + 100 + 10 * (len(sps) - 1)
-    shadow = Image.new("RGBA", (w + 60, h + 60), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle([30, 40, w + 30, h + 40], radius=40, fill=(0, 0, 0, 120))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(14))
-    card = box(w, h, fill=(255, 255, 255, 240), r=40)
-    ImageDraw.Draw(card).rounded_rectangle([0, 0, 14, h - 1], radius=7, fill=GOLD + (255,))
-    y = 50
-    for s in sps:
-        card.alpha_composite(s, (w // 2 - s.width // 2, y)); y += s.height + 10
-    shadow.alpha_composite(card, (30, 30))
-    return shadow
+    h = sum(s.height for s in sps) + 110 + 6 * max(0, len(sps) - 1)
+    top = 50 if kick else 0
+    out = Image.new("RGBA", (w + 60, h + top + 70), (0, 0, 0, 0))
+    sh = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([30, top + 44, w + 30, top + h + 44], radius=44, fill=(0, 0, 0, 150))
+    out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
+    panel = Image.new("RGBA", (w, h), (0, 0, 0, 0)); pd = ImageDraw.Draw(panel)
+    for y in range(h):     # navy -> deep purple gradient
+        f = y / max(1, h - 1)
+        pd.line([(0, y), (w, y)], fill=(int(14 + 30 * f), int(20 + 4 * f), int(52 + 40 * f), 228))
+    mask = Image.new("L", (w, h), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=44, fill=255)
+    panel.putalpha(Image.fromarray(np.minimum(np.array(panel.split()[3]), np.array(mask))))
+    ImageDraw.Draw(panel).rounded_rectangle([2, 2, w - 3, h - 3], radius=42, outline=GOLD + (255,), width=5)
+    y = 62 if kick else 52
+    for sp in sps:
+        panel.alpha_composite(sp, (w // 2 - sp.width // 2, y)); y += sp.height + 6
+    out.alpha_composite(panel, (30, top + 30))
+    if kick:
+        kt = sprite_text(kick[0], fdev("Bold", 50), WHITE, pad=4)
+        kb = box(min(w - 40, kt.width + 70), kt.height + 26, fill=RED + (255,), r=30)
+        if kt.width > kb.width - 40: kt = kt.resize((kb.width - 40, int(kt.height * (kb.width - 40) / kt.width)), Image.LANCZOS)
+        kb.alpha_composite(kt, (kb.width // 2 - kt.width // 2, kb.height // 2 - kt.height // 2))
+        out.alpha_composite(kb, (30 + w // 2 - kb.width // 2, 0))
+    return out
 
 def load_photo(src, cache):
     if src.startswith("http"):
@@ -213,21 +230,33 @@ def tts_text(s):
         return w
     return re.sub(r"[A-Za-z]+", word, s)
 
+PIPER_DIR = os.path.expanduser("~/.cache/piper")
 def narrate(script, voice, work, speed=1.06):
-    os.makedirs(KOKORO_DIR, exist_ok=True)
-    mo, vo = f"{KOKORO_DIR}/kokoro-v1.0.onnx", f"{KOKORO_DIR}/voices-v1.0.bin"
-    base = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
-    if not os.path.exists(mo): run(f'curl -sL -o "{mo}" {base}kokoro-v1.0.onnx')
-    if not os.path.exists(vo): run(f'curl -sL -o "{vo}" {base}voices-v1.0.bin')
-    from kokoro_onnx import Kokoro
+    """voice: 'piper:hi_IN-rohan-medium' (default, smooth native Hindi) or a Kokoro voice id like 'hm_psi'"""
     import soundfile as sf
-    k = Kokoro(mo, vo)
     sents = [x.strip() for x in re.findall(r"[^।?!]+[।?!]?", script) if x.strip()]
     parts = []
-    for s in sents:
-        a, sr = k.create(tts_text(s), voice=voice, speed=speed, lang="hi")
-        parts.append(a); parts.append(np.zeros(int(sr * (0.18 if s.endswith("?") else 0.12))))
-    sf.write(f"{work}/narration.wav", np.concatenate(parts), sr)
+    if voice.startswith("piper:"):
+        from piper import PiperVoice, SynthesisConfig
+        pv = PiperVoice.load(f"{PIPER_DIR}/{voice[6:]}.onnx"); sr = pv.config.sample_rate
+        cfg = SynthesisConfig(length_scale=1.0 / speed, noise_scale=0.55, noise_w_scale=0.6)
+        for s in sents:
+            a = np.concatenate([c.audio_float_array for c in pv.synthesize(tts_text(s), syn_config=cfg)])
+            parts.append(a); parts.append(np.zeros(int(sr * (0.32 if s.endswith("?") else 0.24))))
+    else:
+        os.makedirs(KOKORO_DIR, exist_ok=True)
+        mo, vo = f"{KOKORO_DIR}/kokoro-v1.0.onnx", f"{KOKORO_DIR}/voices-v1.0.bin"
+        base = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+        if not os.path.exists(mo): run(f'curl -sL -o "{mo}" {base}kokoro-v1.0.onnx')
+        if not os.path.exists(vo): run(f'curl -sL -o "{vo}" {base}voices-v1.0.bin')
+        from kokoro_onnx import Kokoro
+        k = Kokoro(mo, vo)
+        for s in sents:
+            a, sr = k.create(tts_text(s), voice=voice, speed=speed, lang="hi")
+            parts.append(a); parts.append(np.zeros(int(sr * (0.32 if s.endswith("?") else 0.24))))
+    a = np.concatenate(parts).astype(np.float32)
+    a = a / (np.abs(a).max() + 1e-6) * 0.9
+    sf.write(f"{work}/narration.wav", a, sr)
     return f"{work}/narration.wav"
 
 EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
@@ -258,13 +287,13 @@ def main(spec_path):
 
     # ------------------------------------------------ audio + word timings
     if not TEXT_MODE:
-        src = narrate(script, voice[4:], work, float(spec.get("tts_speed", 1.06))) if AI_VOICE else voice
+        src = narrate(script, voice[4:], work, float(spec.get("tts_speed", 1.0 if voice.startswith("tts:piper") else 1.06))) if AI_VOICE else voice
         a, sr = load_voice(src, work)
         wh = transcribe(work)
         swords = script.split()
         times = align(swords, wh)
         send = [times[i][1] for i, w in enumerate(swords) if re.search(r"[।?!.]$", w)]
-        TOTAL, mp = tighten(a, sr, work, send)
+        TOTAL, mp = tighten(a, sr, work, send, gentle=AI_VOICE)
         times = [[mp(s), mp(e)] for s, e in times]
         TOTAL = round(TOTAL + 0.6, 2)
     else:
@@ -412,13 +441,18 @@ def main(spec_path):
     handle = sprite_text("@rohit_tec_legal", fpop("Medium", 40), MUTED)
     credit_txt = "Photos: Unsplash / Wikimedia Commons" + (" • AI voice" if AI_VOICE else "")
     credit = sprite_text(credit_txt, fpop("Medium", 24), (205, 205, 215), pad=4)
-    capf = fdev("Black", 84)
+    capf = fdev("Black", 92)
     wcache = {}
     def wsprite(i, state):
         key = (i, state)
         if key not in wcache:
-            col = YEL if state == "now" else (GOLD if re.search(r"\d", swords[i]) else WHITE)
-            wcache[key] = sprite_text(swords[i], capf, col, pad=6, stroke=8, sf=(0, 0, 0))
+            if state == "now":
+                t_ = sprite_text(swords[i], capf, DARK, pad=6)
+                b_ = box(t_.width + 34, t_.height + 14, fill=YEL + (255,), r=22); b_.alpha_composite(t_, (17, 7))
+                wcache[key] = rotate(b_, -2)
+            else:
+                col = GOLD if re.search(r"\d", swords[i]) else WHITE
+                wcache[key] = sprite_text(swords[i], capf, col, pad=6, stroke=8, sf=(0, 0, 0))
         return wcache[key]
     scache = {}
     def sticker(txt):
@@ -530,9 +564,9 @@ def main(spec_path):
                     for i in ch_:
                         now = times[i][0] - 0.03 <= t < times[i][1] + 0.03 or (t >= times[i][1] and i == ch_[-1])
                         sp = wsprite(i, "now" if now else "rest")
-                        if now: sp = sp.resize((int(sp.width * 1.12), int(sp.height * 1.12)), Image.BILINEAR)
+                        if now: sp = sp.resize((int(sp.width * 1.06), int(sp.height * 1.06)), Image.BILINEAR)
                         sprs.append(sp)
-                    gap = 4; tw = sum(s.width for s in sprs) + gap * (len(sprs) - 1)
+                    gap = 10; tw = sum(s.width for s in sprs) + gap * (len(sprs) - 1)
                     sc = min(1.0, 1020 / tw); pop_ = 0.8 + 0.2 * eb((t - c0 + 0.05) / 0.14)
                     hh = max(s.height for s in sprs); line = Image.new("RGBA", (tw, hh), (0, 0, 0, 0)); xx = 0
                     for s in sprs: line.alpha_composite(s, (xx, (hh - s.height) // 2)); xx += s.width + gap
