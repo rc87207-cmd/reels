@@ -15,8 +15,9 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
   captions, camera shake on hits, follow-button tap animation at the end, flash at the very end so the loop restarts.
   Scripts should open with the hook sentence directly (no "नमस्कार" first) and keep reels 30–55 s.
 - 3 reels a day, posted at **8:00, 13:00 and 19:00 IST** — ON TIME (Rohit, 11 Dec 2026).
-- **Daily mix (Rohit, 11 Dec 2026):** 8:00 = IPC/BNS/BNSS/BSA law explainer; 13:00 = TRENDING news of the last 1–2 days
-  (any topic, legal angle where there is one); 19:00 = a recent court JUDGMENT (SC/HC, Rajasthan when possible).
+- **Daily order (Rohit, 11 Dec 2026, from 12 Dec):** 8:00 = the latest NEWS that is out / trending (any topic, legal angle
+  where there is one); 13:00 = BNS / IPC / BNSS / CrPC / BSA etc. law explainer (pick what fits); 19:00 = a recent court
+  JUDGMENT, or a trending news item if something big is trending (decide yourself).
 - **Look (Rohit, 11 Dec 2026: old videos "attractive nahi")**: v3 design (dark glass cards, red kicker pill, big yellow
   captions with highlighted word). Use DIFFERENT topic-relevant Unsplash photos per section every day (e.g. handcuffs,
   jail corridor, police tape) — not the same few assets/photos. Check stills critically before the full render.
@@ -44,9 +45,9 @@ Avoid symbols like ➜ ✗ ● ✓ in card text (the font has no glyph → empty
 ## Daily workflow (the evening scheduled task)
 1. `git clone` this repo (if not present) and run `bash reelkit/setup.sh`.
 2. Research and write **3 scripts** for tomorrow (each 35–55 seconds when read, ~90–115 words):
-   - 8:00 — IPC / BNS / BNSS / BSA explainer (evergreen).
-   - 13:00 — trending news of the last 1–2 days (any topic).
-   - 19:00 — a recent court judgment.
+   - 8:00 — latest / trending news (any topic). Build it LAST in the evening run (freshest news).
+   - 13:00 — BNS / IPC / BNSS / CrPC / BSA explainer.
+   - 19:00 — a recent court judgment, or trending news if something big is trending.
    Each script starts with a hook line, ends with "ऐसी ही कानूनी जानकारी के लिए फॉलो करें, रोहित टेक लीगल।"
    Write in Devanagari, short sentences, end sentences with । or ?
 3. Immediately build the 3 **narrator-voice (-ai)** reels (see above), push them, and create the 3 posting tasks for tomorrow
