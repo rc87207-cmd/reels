@@ -15,12 +15,20 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
   captions, camera shake on hits, follow-button tap animation at the end, flash at the very end so the loop restarts.
   Scripts should open with the hook sentence directly (no "नमस्कार" first) and keep reels 30–55 s.
 - 3 reels a day, posted at **8:00, 13:00 and 19:00 IST** — ON TIME (Rohit, 11 Dec 2026).
-- **Daily order (Rohit, 11 Dec 2026, from 12 Dec):** 8:00 = the latest NEWS that is out / trending (any topic, legal angle
-  where there is one); 13:00 = BNS / IPC / BNSS / CrPC / BSA etc. law explainer (pick what fits); 19:00 = a recent court
-  JUDGMENT, or a trending news item if something big is trending (decide yourself).
+- **Content (Rohit, 11 Dec 2026, replaces the old fixed order):** Claude decides what goes in each slot by what is most
+  important / trending at that time. News does NOT have to be law-related (any important Indian news; legal angle only
+  where natural). Law explainers or judgments only when they are the better pick that day. Stay politically neutral.
+- **Voice clarity (Rohit, 11 Dec 2026):** avoid acronyms (NIA, AIIMS…) and sound-alike words in scripts, use
+  `"tts_speed": 0.95`, and check `work/voice.wav` with faster_whisper against the script before pushing.
 - **Look (Rohit, 11 Dec 2026: old videos "attractive nahi")**: v3 design (dark glass cards, red kicker pill, big yellow
   captions with highlighted word). Use DIFFERENT topic-relevant Unsplash photos per section every day (e.g. handcuffs,
   jail corridor, police tape) — not the same few assets/photos. Check stills critically before the full render.
+- **Photos must match the actual news (Rohit, 11 Dec 2026):** for each section use a photo of the REAL place/object in the
+  story when a freely licensed one exists — e.g. the actual court building (Delhi High Court, Rajasthan HC), the jail,
+  the city, the hospital, the monument — from Wikimedia Commons (check the licence is CC-BY/CC-BY-SA/CC0/public domain;
+  add the author to the credit line) or Unsplash. Fall back to a generic Unsplash photo only when nothing real exists.
+  Never use photos or video of real people (accused, politicians, celebrities), and never news-channel / agency photos
+  or video clips (copyrighted).
 - **Every reel is also posted as a Story** right after the reel (Windsor action `create_story`, same video_url; stories must be 3–60 s, so keep reels under 60 s).
 - Make them as attractive as possible: real high-quality photos behind every section, animation, word-by-word captions,
   cinematic background music (original, made by `reelkit/music.py` — never copyrighted songs).
