@@ -1,0 +1,184 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1215/r19.mp4",
+ "badge": "BREAKING NEWS",
+ "badge_emoji": "✈️",
+ "music_seed": 41,
+ "lower_third": [
+  "SpiceJet: scheduled flights cancelled till 31 Dec 2026",
+  "स्रोत: PTI • Business Today • DGCA रिफंड नियम"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "स्पाइसजेट की सारी फ्लाइट",
+    "white"
+   ],
+   [
+    "31 दिसंबर तक बंद!",
+    "yellow"
+   ]
+  ],
+  "emoji": "🚨"
+ },
+ "script": "स्पाइसजेट की एक भी फ्लाइट, इकतीस दिसंबर तक नहीं उड़ेगी! पर असली सवाल, आपके टिकट का पैसा कौन लौटाएगा? पांच दिसंबर से उड़ानें बंद हैं। वजह है पैसों की भारी तंगी। अब सबसे ज़रूरी बात। फ्लाइट एयरलाइन ने रद्द की, तो पूरा रिफंड आपका हक़ है। कार्ड से भुगतान पर, सात दिन में पैसा वापस मिलेगा। रिफंड नहीं मिला, तो एयर सेवा पोर्टल पर शिकायत करें। टिकट आपका, तो पैसा भी आपका। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "स्पाइसजेट की",
+   "photo": "https://images.unsplash.com/photo-1542296332-2e4473faf563",
+   "card": [
+    [
+     "ब्रेकिंग",
+     "kicker"
+    ],
+    [
+     "सारी फ्लाइट रद्द",
+     "title"
+    ],
+    [
+     "31 दिसंबर तक",
+     "accent"
+    ]
+   ],
+   "emoji": "✈️"
+  },
+  {
+   "at": "पर असली",
+   "photo": "https://images.unsplash.com/photo-1783073762272-38188220b355",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "टिकट का पैसा?",
+     "title"
+    ],
+    [
+     "कौन लौटाएगा",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "पांच दिसंबर",
+   "photo": "https://images.unsplash.com/photo-1490430657723-4d607c1503fc",
+   "card": [
+    [
+     "कब से",
+     "kicker"
+    ],
+    [
+     "5 दिसंबर से बंद",
+     "title"
+    ],
+    [
+     "अब 31 दिसंबर तक",
+     "accent"
+    ]
+   ],
+   "emoji": "📅"
+  },
+  {
+   "at": "वजह है",
+   "photo": "https://images.unsplash.com/photo-1466691623998-d607fab1ca29",
+   "card": [
+    [
+     "वजह",
+     "kicker"
+    ],
+    [
+     "पैसों की तंगी",
+     "title"
+    ],
+    [
+     "उड़ानें ठप",
+     "accent"
+    ]
+   ],
+   "emoji": "💸"
+  },
+  {
+   "at": "अब सबसे",
+   "photo": "https://images.unsplash.com/photo-1565374392032-8007fb37c26e",
+   "card": [
+    [
+     "सबसे ज़रूरी",
+     "kicker"
+    ],
+    [
+     "पूरा रिफंड",
+     "title"
+    ],
+    [
+     "आपका हक़",
+     "accent"
+    ],
+    [
+     "फ्लाइट एयरलाइन ने रद्द की",
+     "body"
+    ]
+   ],
+   "emoji": "💰"
+  },
+  {
+   "at": "कार्ड से",
+   "photo": "https://images.unsplash.com/photo-1684679674829-fc7b436ec8e8",
+   "card": [
+    [
+     "कार्ड से भुगतान",
+     "kicker"
+    ],
+    [
+     "7 दिन में",
+     "title"
+    ],
+    [
+     "पैसा वापस",
+     "accent"
+    ]
+   ],
+   "emoji": "💳"
+  },
+  {
+   "at": "रिफंड नहीं",
+   "photo": "https://images.unsplash.com/photo-1708192070421-2da651d85876",
+   "card": [
+    [
+     "रिफंड नहीं मिला?",
+     "kicker"
+    ],
+    [
+     "AirSewa पर",
+     "title"
+    ],
+    [
+     "शिकायत करें",
+     "accent"
+    ]
+   ],
+   "emoji": "📝"
+  },
+  {
+   "at": "टिकट आपका",
+   "photo": "https://images.unsplash.com/photo-1556388158-158ea5ccacbd",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "टिकट आपका, पैसा आपका",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
