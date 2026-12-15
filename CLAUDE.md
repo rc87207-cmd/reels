@@ -14,7 +14,13 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
   change every 4–7 s with different transitions, gold "sticker" pop-ups for every number/section, word-by-word
   captions, camera shake on hits, follow-button tap animation at the end, flash at the very end so the loop restarts.
   Scripts should open with the hook sentence directly (no "नमस्कार" first) and keep reels 30–55 s.
-- 3 reels a day, posted at **8:00, 13:00 and 19:00 IST** — ON TIME (Rohit, 11 Dec 2026).
+- **ONLY 1 REEL A DAY — never more than one (Rohit, 15 Dec 2026; replaces the old 3 reels at 8/13/19).** Claude picks the
+  topic and the time; currently made at 17:52 IST and posted ON TIME at **19:00 IST** (best evening reach) by two scheduled tasks.
+  Comments are replied to **once a day** (23:41 IST task).
+- **Goal (Rohit, 15 Dec 2026):** good views AND comments; whoever starts watching must watch to the end; voice must be clear.
+  End every script with one short question inviting comments ("आपकी राय क्या है? कमेंट में बताइए।") before the follow line,
+  and put a comment question in the caption too.
+- Voice lessons: "शेयर" is heard as "शेर"; "पैसा वापस। न मिले" was heard as "पैसा वापस ना मिले" (meaning flipped) — rephrase such spots.
 - **Content (Rohit, 11 Dec 2026, replaces the old fixed order):** Claude decides what goes in each slot by what is most
   important / trending at that time. News does NOT have to be law-related (any important Indian news; legal angle only
   where natural). Law explainers or judgments only when they are the better pick that day. Stay politically neutral.
@@ -57,7 +63,7 @@ File naming: build the text version as `YYYY-MM-DD-HHMM-topic-text.mp4` in advan
 build `YYYY-MM-DD-HHMM-topic-voice.mp4`. Posting tasks post -voice if it exists on jsDelivr, else -ai (with is_ai_generated true), else -text.
 Avoid symbols like ➜ ✗ ● ✓ in card text (the font has no glyph → empty box); use words or • only.
 
-## Daily workflow (the evening scheduled task)
+## OLD daily workflow (3 reels/day — NO LONGER USED since 15 Dec 2026; now 1 reel/day, see top)
 1. `git clone` this repo (if not present) and run `bash reelkit/setup.sh`.
 2. Research and write **3 scripts** for tomorrow (each 35–55 seconds when read, ~90–115 words):
    - 8:00 — latest / trending news (any topic). Build it LAST in the evening run (freshest news).
