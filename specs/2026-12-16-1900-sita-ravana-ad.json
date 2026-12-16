@@ -1,0 +1,169 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1216/r19.mp4",
+ "badge": "TRENDING NEWS",
+ "badge_emoji": "📺",
+ "music_seed": 1216,
+ "lower_third": [
+  "Kerala: case over furniture ad, lookout notice",
+  "स्रोत: PTI • Aaj Tak • DT Next"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "एक फर्नीचर विज्ञापन",
+    "white"
+   ],
+   [
+    "और 3 लोग फरार!",
+    "yellow"
+   ]
+  ],
+  "emoji": "🚨"
+ },
+ "script": "एक फर्नीचर विज्ञापन के बाद, तीन लोगों को पुलिस ढूंढ रही है! पर असली सवाल, एक वीडियो पर इतना बड़ा केस क्यों? केरल के विज्ञापन में, सीता और रावण का किरदार था। आरोप है, संवाद दोहरे मतलब वाले थे। मालिक और दो इन्फ्लुएंसर पर केस, लुकआउट नोटिस जारी। सबसे ज़रूरी बात। जानबूझकर धार्मिक भावनाएं आहत करने पर, तीन साल तक की जेल हो सकती है। रील बनाने से पहले सोचिए। आपकी राय क्या है? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "एक फर्नीचर",
+   "photo": "https://images.unsplash.com/photo-1760611656148-063d3b9a8dbc",
+   "card": [
+    [
+     "ट्रेंडिंग",
+     "kicker"
+    ],
+    [
+     "फर्नीचर विज्ञापन",
+     "title"
+    ],
+    [
+     "3 लोग फरार",
+     "accent"
+    ]
+   ],
+   "emoji": "🛋️"
+  },
+  {
+   "at": "पर असली",
+   "photo": "https://images.unsplash.com/photo-1618228123700-a1c948bb2bd1",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "एक वीडियो पर",
+     "title"
+    ],
+    [
+     "इतना बड़ा केस?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "केरल के",
+   "photo": "https://images.unsplash.com/photo-1646298714297-5e13878336c9",
+   "card": [
+    [
+     "केरल",
+     "kicker"
+    ],
+    [
+     "सीता और रावण",
+     "title"
+    ],
+    [
+     "का किरदार",
+     "accent"
+    ],
+    [
+     "फर्नीचर के विज्ञापन में",
+     "body"
+    ]
+   ],
+   "emoji": "📍"
+  },
+  {
+   "at": "आरोप है",
+   "photo": "https://images.unsplash.com/photo-1658837721890-fc4b47a6f0e2",
+   "card": [
+    [
+     "आरोप",
+     "kicker"
+    ],
+    [
+     "दोहरे मतलब",
+     "title"
+    ],
+    [
+     "वाले संवाद",
+     "accent"
+    ]
+   ],
+   "emoji": "⚠️"
+  },
+  {
+   "at": "मालिक और",
+   "photo": "https://images.unsplash.com/photo-1608095476825-d4e0f916372f",
+   "card": [
+    [
+     "केस दर्ज",
+     "kicker"
+    ],
+    [
+     "मालिक + 2 इन्फ्लुएंसर",
+     "title"
+    ],
+    [
+     "लुकआउट नोटिस जारी",
+     "accent"
+    ]
+   ],
+   "emoji": "🚔"
+  },
+  {
+   "at": "सबसे ज़रूरी",
+   "photo": "assets/photos/gavel-dark.jpg",
+   "card": [
+    [
+     "सबसे ज़रूरी",
+     "kicker"
+    ],
+    [
+     "3 साल तक जेल",
+     "title"
+    ],
+    [
+     "जानबूझकर धार्मिक",
+     "accent"
+    ],
+    [
+     "भावनाएं आहत करने पर",
+     "body"
+    ]
+   ],
+   "emoji": "⚖️"
+  },
+  {
+   "at": "रील बनाने",
+   "photo": "https://images.unsplash.com/photo-1578417618193-3726d6f2fef6",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "आपकी राय? कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
