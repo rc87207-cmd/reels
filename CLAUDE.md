@@ -16,7 +16,7 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
   Scripts should open with the hook sentence directly (no "नमस्कार" first) and keep reels 30–55 s.
 - **ONLY 1 REEL A DAY — never more than one (Rohit, 15 Dec 2026; replaces the old 3 reels at 8/13/19).** Claude picks the
   topic and the time; currently made at 17:52 IST and posted ON TIME at **19:00 IST** (best evening reach) by two scheduled tasks.
-  Comments are replied to **once a day** (23:41 IST task).
+  Comment replies: **STOPPED (Rohit, 16 Dec 2026)** — comments task and old 3-reels evening task are both disabled to save usage. Only the 17:52 make + 19:00 post tasks run. Don't re-enable without Rohit asking.
 - **Goal (Rohit, 15 Dec 2026):** good views AND comments; whoever starts watching must watch to the end; voice must be clear.
   End every script with one short question inviting comments ("आपकी राय क्या है? कमेंट में बताइए।") before the follow line,
   and put a comment question in the caption too.
