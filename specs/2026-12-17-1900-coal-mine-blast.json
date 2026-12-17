@@ -1,0 +1,169 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1217/r19.mp4",
+ "badge": "BREAKING NEWS",
+ "badge_emoji": "⛏️",
+ "music_seed": 1217,
+ "lower_third": [
+  "West Bengal: Chinakuri coal mine blast",
+  "स्रोत: Reuters • PTI • WION"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "कोयला खदान में धमाका",
+    "white"
+   ],
+   [
+    "33 मज़दूरों की मौत!",
+    "yellow"
+   ]
+  ],
+  "emoji": "🚨"
+ },
+ "script": "कोयला खदान में धमाका, और तैंतीस मज़दूरों की मौत! पर असली सवाल, इसका ज़िम्मेदार कौन है? आसनसोल के पास चिनाकुड़ी खदान में, तेरह दिसंबर को धमाका हुआ। कई मज़दूर अब भी, ज़मीन के नीचे फंसे हैं। सबसे बड़ी बात। कंपनी के तीन अधिकारी गिरफ्तार, पर मालिक समेत चार आरोपी फरार हैं। हर मृतक के परिवार को, सत्तानवे लाख रुपये मिलेंगे। सज़ा किसे मिलनी चाहिए? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "कोयला खदान",
+   "photo": "https://images.unsplash.com/photo-1736664030709-0c02b4447177",
+   "card": [
+    [
+     "ब्रेकिंग",
+     "kicker"
+    ],
+    [
+     "खदान में धमाका",
+     "title"
+    ],
+    [
+     "33 मज़दूरों की मौत",
+     "accent"
+    ]
+   ],
+   "emoji": "💥"
+  },
+  {
+   "at": "पर असली",
+   "photo": "https://images.unsplash.com/photo-1766934697089-d69cd41a44b8",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "ज़िम्मेदार",
+     "title"
+    ],
+    [
+     "कौन है?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "आसनसोल के",
+   "photo": "https://images.unsplash.com/photo-1758750518277-1a8a182033e7",
+   "card": [
+    [
+     "पश्चिम बंगाल",
+     "kicker"
+    ],
+    [
+     "चिनाकुड़ी खदान",
+     "title"
+    ],
+    [
+     "आसनसोल के पास",
+     "accent"
+    ],
+    [
+     "13 दिसंबर को धमाका",
+     "body"
+    ]
+   ],
+   "emoji": "📍"
+  },
+  {
+   "at": "कई मज़दूर",
+   "photo": "https://images.unsplash.com/photo-1736664030438-251abe59a342",
+   "card": [
+    [
+     "बचाव जारी",
+     "kicker"
+    ],
+    [
+     "कई मज़दूर",
+     "title"
+    ],
+    [
+     "अब भी फंसे",
+     "accent"
+    ],
+    [
+     "ज़हरीली गैस से मुश्किल",
+     "body"
+    ]
+   ],
+   "emoji": "⚠️"
+  },
+  {
+   "at": "सबसे बड़ी",
+   "photo": "https://images.unsplash.com/photo-1637519943275-8b29d6f49f47",
+   "card": [
+    [
+     "सबसे बड़ी बात",
+     "kicker"
+    ],
+    [
+     "3 अधिकारी गिरफ्तार",
+     "title"
+    ],
+    [
+     "मालिक समेत 4 फरार",
+     "accent"
+    ]
+   ],
+   "emoji": "🚔"
+  },
+  {
+   "at": "हर मृतक",
+   "photo": "https://images.unsplash.com/photo-1565371767810-ef913a6c8315",
+   "card": [
+    [
+     "मुआवज़ा",
+     "kicker"
+    ],
+    [
+     "₹97 लाख",
+     "title"
+    ],
+    [
+     "हर मृतक के परिवार को",
+     "accent"
+    ]
+   ],
+   "emoji": "💰"
+  },
+  {
+   "at": "सज़ा किसे",
+   "photo": "https://images.unsplash.com/photo-1777368819795-1b48a3ca02c1",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "सज़ा किसे? कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
