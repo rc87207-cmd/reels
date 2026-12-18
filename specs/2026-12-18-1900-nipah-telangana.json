@@ -1,0 +1,169 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1218/r19.mp4",
+ "badge": "HEALTH ALERT",
+ "badge_emoji": "🦠",
+ "music_seed": 1218,
+ "lower_third": [
+  "Telangana: Nipah virus outbreak",
+  "स्रोत: PTI • ANI • तेलंगाना सरकार"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "एक वायरस",
+    "white"
+   ],
+   [
+    "5 लोगों की मौत!",
+    "yellow"
+   ]
+  ],
+  "emoji": "🚨"
+ },
+ "script": "एक वायरस, और पाँच लोगों की मौत! पर असली सवाल ये है, ये वायरस आया कहाँ से? तेलंगाना के जगतियाल और करीमनगर में, निपाह वायरस के सात मामले मिले। सैकड़ों लोग निगरानी में हैं, पर कोई नया मामला नहीं आया। सबसे बड़ी बात। शक है कि वायरस, कच्ची ताड़ी से आया। कच्ची ताड़ी मत पीजिए, और चमगादड़ का कुतरा फल मत खाइए। क्या आपके इलाके में ताड़ी बिकती है? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "एक वायरस",
+   "photo": "https://images.unsplash.com/photo-1639772823849-6efbd173043c",
+   "card": [
+    [
+     "हेल्थ अलर्ट",
+     "kicker"
+    ],
+    [
+     "निपाह वायरस",
+     "title"
+    ],
+    [
+     "5 लोगों की मौत",
+     "accent"
+    ]
+   ],
+   "emoji": "☠️"
+  },
+  {
+   "at": "पर असली",
+   "photo": "https://images.unsplash.com/photo-1696766418617-e23603fe88b5",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "वायरस आया",
+     "title"
+    ],
+    [
+     "कहाँ से?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "तेलंगाना के",
+   "photo": "https://images.unsplash.com/photo-1602052577122-f73b9710adba",
+   "card": [
+    [
+     "तेलंगाना",
+     "kicker"
+    ],
+    [
+     "7 मामले",
+     "title"
+    ],
+    [
+     "5 मौतें",
+     "accent"
+    ],
+    [
+     "जगतियाल • करीमनगर",
+     "body"
+    ]
+   ],
+   "emoji": "📍"
+  },
+  {
+   "at": "सैकड़ों लोग",
+   "photo": "https://images.unsplash.com/photo-1606206591513-adbfbdd7a177",
+   "card": [
+    [
+     "निगरानी",
+     "kicker"
+    ],
+    [
+     "सैकड़ों लोग",
+     "title"
+    ],
+    [
+     "कोई नया मामला नहीं",
+     "accent"
+    ]
+   ],
+   "emoji": "🏥"
+  },
+  {
+   "at": "सबसे बड़ी",
+   "photo": "https://images.unsplash.com/photo-1535392432937-a27c36ec07b5",
+   "card": [
+    [
+     "सबसे बड़ी बात",
+     "kicker"
+    ],
+    [
+     "कच्ची ताड़ी",
+     "title"
+    ],
+    [
+     "से फैलने का शक",
+     "accent"
+    ]
+   ],
+   "emoji": "🌴"
+  },
+  {
+   "at": "कच्ची ताड़ी मत",
+   "photo": "https://images.unsplash.com/photo-1644231555058-8038a9a95a0b",
+   "card": [
+    [
+     "बचाव",
+     "kicker"
+    ],
+    [
+     "कच्ची ताड़ी न पिएं",
+     "title"
+    ],
+    [
+     "कुतरा फल न खाएं",
+     "accent"
+    ],
+    [
+     "बुखार हो तो तुरंत डॉक्टर",
+     "body"
+    ]
+   ],
+   "emoji": "🛡️"
+  },
+  {
+   "at": "क्या आपके",
+   "photo": "https://images.unsplash.com/photo-1615895963378-661e55f802d1",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "आपके इलाके में ताड़ी? कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
