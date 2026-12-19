@@ -439,7 +439,7 @@ def main(spec_path):
             if s2.width > 950: s2 = s2.resize((950, int(s2.height * 950 / s2.width)), Image.LANCZOS)
             lt.alpha_composite(s2, (500 - s2.width // 2, 108 - s2.height // 2))
     handle = sprite_text("@rohit_tec_legal", fpop("Medium", 40), MUTED)
-    credit_txt = "Photos: Unsplash / Wikimedia Commons" + (" • AI voice" if AI_VOICE else "")
+    credit_txt = spec.get("photo_credit", "Photos: Unsplash / Wikimedia Commons") + (" • AI voice" if AI_VOICE else "")
     credit = sprite_text(credit_txt, fpop("Medium", 24), (205, 205, 215), pad=4)
     capf = fdev("Black", 92)
     wcache = {}

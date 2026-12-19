@@ -1,0 +1,174 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1219/r19.mp4",
+ "badge": "LEGAL NEWS",
+ "badge_emoji": "⚖️",
+ "music_seed": 1219,
+ "photo_credit": "Photos: Unsplash • Bombay HC: Rakesh from Bangalore, CC BY-SA 2.0",
+ "lower_third": [
+  "Bombay HC: AI voice cloning restrained",
+  "स्रोत: Bar & Bench • Free Press Journal"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "आपकी आवाज़",
+    "white"
+   ],
+   [
+    "कोई चुरा ले तो?",
+    "yellow"
+   ]
+  ],
+  "emoji": "🎙️"
+ },
+ "script": "आपकी आवाज़, कोई और चुरा ले, तो? पर असली सवाल ये है, क्या कानून आवाज़ भी बचाता है? सत्रह दिसंबर को, बॉम्बे हाई कोर्ट ने, श्रेया घोषाल केस में, बड़ा आदेश दिया। कई ऑनलाइन प्लेटफॉर्म, उनकी आवाज़ की नकल बना रहे थे। अदालत बोली, गायिका की आवाज़, उसके चेहरे जितनी निजी है। बिना इजाज़त नकल पर रोक। आपकी आवाज़ की नकल बने, तो साइबर शिकायत करें। नकली आवाज़ सुनी है? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "आपकी आवाज़, कोई",
+   "photo": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618",
+   "card": [
+    [
+     "आवाज़ की चोरी",
+     "kicker"
+    ],
+    [
+     "आपकी आवाज़",
+     "title"
+    ],
+    [
+     "कोई और चुरा ले?",
+     "accent"
+    ]
+   ],
+   "emoji": "🎙️"
+  },
+  {
+   "at": "पर असली",
+   "photo": "https://images.unsplash.com/photo-1724185773486-0b39642e607e",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "क्या कानून",
+     "title"
+    ],
+    [
+     "आवाज़ भी बचाता है?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "सत्रह दिसंबर",
+   "photo": "assets/photos/bombay-high-court-closeup.jpg",
+   "card": [
+    [
+     "17 दिसंबर 2026",
+     "kicker"
+    ],
+    [
+     "बॉम्बे हाई कोर्ट",
+     "title"
+    ],
+    [
+     "श्रेया घोषाल केस",
+     "accent"
+    ],
+    [
+     "बड़ा आदेश",
+     "body"
+    ]
+   ],
+   "emoji": "🏛️"
+  },
+  {
+   "at": "कई ऑनलाइन",
+   "photo": "https://images.unsplash.com/photo-1677442136019-21780ecad995",
+   "card": [
+    [
+     "AI वॉइस क्लोनिंग",
+     "kicker"
+    ],
+    [
+     "मशीन से",
+     "title"
+    ],
+    [
+     "आवाज़ की नकल",
+     "accent"
+    ],
+    [
+     "कई ऑनलाइन प्लेटफॉर्म",
+     "body"
+    ]
+   ],
+   "emoji": "🤖"
+  },
+  {
+   "at": "अदालत बोली",
+   "photo": "assets/photos/gavel-dark.jpg",
+   "card": [
+    [
+     "सबसे बड़ी बात",
+     "kicker"
+    ],
+    [
+     "आवाज़ = चेहरे जितनी निजी",
+     "title"
+    ],
+    [
+     "बिना इजाज़त नकल पर रोक",
+     "accent"
+    ]
+   ],
+   "emoji": "⚖️"
+  },
+  {
+   "at": "आपकी आवाज़ की",
+   "photo": "https://images.unsplash.com/photo-1614064642578-7faacdc6336e",
+   "card": [
+    [
+     "आपका हक",
+     "kicker"
+    ],
+    [
+     "नकली आवाज़ बनी?",
+     "title"
+    ],
+    [
+     "साइबर शिकायत करें",
+     "accent"
+    ],
+    [
+     "हेल्पलाइन 1930 • cybercrime.gov.in",
+     "body"
+    ]
+   ],
+   "emoji": "🛡️"
+  },
+  {
+   "at": "नकली आवाज़ सुनी",
+   "photo": "https://images.unsplash.com/photo-1772030828446-9e8531d25e7b",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "नकली आवाज़ सुनी? कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
