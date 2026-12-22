@@ -1,0 +1,178 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1222/r22.mp4",
+ "badge": "BREAKING NEWS",
+ "badge_emoji": "🚨",
+ "music_seed": 1222,
+ "photo_credit": "Photos: Unsplash",
+ "lower_third": [
+  "MeitY summons Meta over post takedowns",
+  "स्रोत: ANI • Deccan Herald"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "आपकी पोस्ट",
+    "white"
+   ],
+   [
+    "अचानक गायब?",
+    "yellow"
+   ]
+  ],
+  "emoji": "😱"
+ },
+ "script": "आपकी इंस्टाग्राम पोस्ट अचानक गायब हो जाए, तो? पर असली सवाल ये है, आप क्या कर सकते हैं? आज, सरकार ने मेटा कंपनी को बुलाया। पोस्ट हटाने और ब्लॉक करने पर, जवाब मांगा। मेटा की रिपोर्ट कहती है, छह महीने में, भारत में चौवन लाख से ज़्यादा चीज़ें रोकी गईं। पोस्ट गलत हटे, तो कंपनी के शिकायत अधिकारी को लिखें। हल न मिले, तो तीस दिन में, सरकारी अपील समिति में जाएं। आपकी पोस्ट कभी हटी है? कमेंट करें। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "आपकी इंस्टाग्राम",
+   "photo": "https://images.unsplash.com/photo-1762340276616-e2ab9cc12752",
+   "card": [
+    [
+     "पोस्ट गायब",
+     "kicker"
+    ],
+    [
+     "आपकी पोस्ट",
+     "title"
+    ],
+    [
+     "अचानक हट जाए?",
+     "accent"
+    ]
+   ],
+   "emoji": "😱"
+  },
+  {
+   "at": "पर असली",
+   "photo": "https://images.unsplash.com/photo-1688668603684-24dba0b6c5d9",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "आप क्या",
+     "title"
+    ],
+    [
+     "कर सकते हैं?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "आज, सरकार",
+   "photo": "https://images.unsplash.com/photo-1592096626141-3c7ef0472fdf",
+   "card": [
+    [
+     "22 दिसंबर 2026",
+     "kicker"
+    ],
+    [
+     "सरकार ने मेटा को बुलाया",
+     "title"
+    ],
+    [
+     "इलेक्ट्रॉनिक्स और IT मंत्रालय",
+     "accent"
+    ],
+    [
+     "पोस्ट हटाने पर जवाब मांगा",
+     "body"
+    ]
+   ],
+   "emoji": "🏛️"
+  },
+  {
+   "at": "मेटा की रिपोर्ट",
+   "photo": "https://images.unsplash.com/photo-1644035525244-893298c05355",
+   "card": [
+    [
+     "मेटा की रिपोर्ट",
+     "kicker"
+    ],
+    [
+     "54 लाख+",
+     "title"
+    ],
+    [
+     "चीज़ें भारत में रोकी गईं",
+     "accent"
+    ],
+    [
+     "जनवरी से जून 2026",
+     "body"
+    ]
+   ],
+   "emoji": "📊"
+  },
+  {
+   "at": "पोस्ट गलत",
+   "photo": "assets/photos/signing-document.jpg",
+   "card": [
+    [
+     "आपका हक",
+     "kicker"
+    ],
+    [
+     "पोस्ट गलत हटी?",
+     "title"
+    ],
+    [
+     "शिकायत अधिकारी को लिखें",
+     "accent"
+    ],
+    [
+     "हर बड़े प्लेटफॉर्म पर होता है",
+     "body"
+    ]
+   ],
+   "emoji": "✍️"
+  },
+  {
+   "at": "हल न मिले",
+   "photo": "assets/photos/court-pillars.jpg",
+   "card": [
+    [
+     "अगला कदम",
+     "kicker"
+    ],
+    [
+     "30 दिन में अपील",
+     "title"
+    ],
+    [
+     "सरकारी अपील समिति",
+     "accent"
+    ],
+    [
+     "IT नियम 2021",
+     "body"
+    ]
+   ],
+   "emoji": "⚖️"
+  },
+  {
+   "at": "आपकी पोस्ट कभी",
+   "photo": "https://images.unsplash.com/photo-1596526131090-bcbe09e432d3",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "आपकी पोस्ट हटी? कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
