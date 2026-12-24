@@ -1,0 +1,193 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1224/r24.mp4",
+ "badge": "BREAKING NEWS",
+ "badge_emoji": "🚨",
+ "music_seed": 1224,
+ "photo_credit": "Photos: Unsplash",
+ "lower_third": [
+  "GST officers lose arrest power",
+  "स्रोत: ANI • LiveLaw • Outlook"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "GST अफ़सर",
+    "white"
+   ],
+   [
+    "गिरफ़्तार नहीं करेंगे!",
+    "yellow"
+   ]
+  ],
+  "emoji": "🚨"
+ },
+ "script": "जीएसटी अफ़सर अब आपको गिरफ़्तार नहीं कर पाएंगे! तो क्या टैक्स चोरी करने वाले बच जाएंगे? आज लोकसभा ने जीएसटी के तीन संशोधन बिल पास किए। गिरफ़्तारी वाली धारा ही हटा दी गई। मुकदमा अब सिर्फ़ पांच करोड़ से ऊपर की चोरी पर। पर याद रखिए। बड़ी चोरी पर जेल अब भी हो सकती है। नियम एक अप्रैल, दो हज़ार सत्ताईस से लागू होंगे। व्यापारियों को राहत, या चोरों को छूट? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "जीएसटी अफ़सर",
+   "photo": "https://images.unsplash.com/photo-1676311651686-9d42d06be214",
+   "card": [
+    [
+     "बड़ा बदलाव",
+     "kicker"
+    ],
+    [
+     "GST अफ़सर",
+     "title"
+    ],
+    [
+     "गिरफ़्तार नहीं कर पाएंगे!",
+     "accent"
+    ]
+   ],
+   "emoji": "🚨"
+  },
+  {
+   "at": "तो क्या",
+   "photo": "https://images.unsplash.com/photo-1771240550737-1a1c81bfadf0",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "टैक्स चोरी करने वाले",
+     "title"
+    ],
+    [
+     "बच जाएंगे?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "आज लोकसभा",
+   "photo": "https://images.unsplash.com/photo-1532375810709-75b1da00537c",
+   "card": [
+    [
+     "24 दिसंबर 2026",
+     "kicker"
+    ],
+    [
+     "लोकसभा में पास",
+     "title"
+    ],
+    [
+     "GST के 3 संशोधन बिल",
+     "accent"
+    ],
+    [
+     "ध्वनि मत से",
+     "body"
+    ]
+   ],
+   "emoji": "🏛️"
+  },
+  {
+   "at": "गिरफ़्तारी वाली",
+   "photo": "https://images.unsplash.com/photo-1774535852017-13e07f991e5a",
+   "card": [
+    [
+     "CGST कानून",
+     "kicker"
+    ],
+    [
+     "धारा 69 हटी",
+     "title"
+    ],
+    [
+     "गिरफ़्तारी की ताक़त खत्म",
+     "accent"
+    ]
+   ],
+   "emoji": "⛓️"
+  },
+  {
+   "at": "मुकदमा अब",
+   "photo": "https://images.unsplash.com/photo-1554224155-cfa08c2a758f",
+   "card": [
+    [
+     "मुकदमे की सीमा",
+     "kicker"
+    ],
+    [
+     "1 करोड़ से",
+     "title"
+    ],
+    [
+     "अब 5 करोड़ रुपये",
+     "accent"
+    ],
+    [
+     "6 महीने की न्यूनतम जेल भी खत्म",
+     "body"
+    ]
+   ],
+   "emoji": "💰"
+  },
+  {
+   "at": "पर याद",
+   "photo": "assets/photos/court-pillars.jpg",
+   "card": [
+    [
+     "सबसे ज़रूरी बात",
+     "kicker"
+    ],
+    [
+     "बड़ी चोरी पर",
+     "title"
+    ],
+    [
+     "मुकदमा भी, जेल भी",
+     "accent"
+    ],
+    [
+     "छूट नहीं मिलेगी",
+     "body"
+    ]
+   ],
+   "emoji": "⚠️"
+  },
+  {
+   "at": "नियम एक",
+   "photo": "https://images.unsplash.com/photo-1764231467852-b609a742e082",
+   "card": [
+    [
+     "कब से लागू?",
+     "kicker"
+    ],
+    [
+     "1 अप्रैल 2027",
+     "title"
+    ],
+    [
+     "से नए नियम",
+     "accent"
+    ]
+   ],
+   "emoji": "📅"
+  },
+  {
+   "at": "व्यापारियों को",
+   "photo": "assets/photos/signing-paper-desk.jpg",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "राहत या छूट? कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
