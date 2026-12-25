@@ -1,0 +1,197 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1225/r25.mp4",
+ "badge": "CONSUMER RIGHTS",
+ "badge_emoji": "⚖️",
+ "music_seed": 1225,
+ "photo_credit": "Photos: Unsplash (Janmesh Shah, rupixen, Allen Y)",
+ "lower_third": [
+  "Coaching shut: 92 lakh refund order",
+  "स्रोत: Times of India • ETV Bharat"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "कोचिंग बंद,",
+    "white"
+   ],
+   [
+    "लाखों रुपये डूबे!",
+    "yellow"
+   ]
+  ],
+  "emoji": "😱"
+ },
+ "script": "कोचिंग बंद, और लाखों रुपये डूब गए! पर आगे जो हुआ, वो चौंका देगा। चेन्नई में फिटजी का कोचिंग सेंटर अचानक बंद हुआ। बानवे परिवारों के एक एक लाख रुपये फंस गए। माता पिता उपभोक्ता आयोग पहुंचे। फैसला आया, बानवे लाख रुपये बारह प्रतिशत ब्याज के साथ लौटाओ। और याद रखिए, ऐसी शिकायत के लिए वकील ज़रूरी नहीं। आपकी फीस भी फंसी है? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "कोचिंग बंद",
+   "photo": "https://images.unsplash.com/photo-1643386581833-6ca5e552255c",
+   "card": [
+    [
+     "बड़ी खबर",
+     "kicker"
+    ],
+    [
+     "कोचिंग बंद",
+     "title"
+    ],
+    [
+     "लाखों रुपये डूबे!",
+     "accent"
+    ]
+   ],
+   "emoji": "😱"
+  },
+  {
+   "at": "पर आगे",
+   "photo": "https://images.unsplash.com/photo-1569602518783-f2003aebc672",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "92 परिवारों का पैसा",
+     "title"
+    ],
+    [
+     "वापस मिलेगा?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "चेन्नई में",
+   "photo": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220",
+   "card": [
+    [
+     "चेन्नई",
+     "kicker"
+    ],
+    [
+     "FIITJEE सेंटर",
+     "title"
+    ],
+    [
+     "अचानक बंद",
+     "accent"
+    ],
+    [
+     "कोर्स बीच में छूटा",
+     "body"
+    ]
+   ],
+   "emoji": "🏫"
+  },
+  {
+   "at": "बानवे परिवारों",
+   "photo": "assets/photos/signing-document.jpg",
+   "card": [
+    [
+     "जमा रकम",
+     "kicker"
+    ],
+    [
+     "92 परिवार",
+     "title"
+    ],
+    [
+     "1-1 लाख रुपये फंसे",
+     "accent"
+    ]
+   ],
+   "emoji": "💰"
+  },
+  {
+   "at": "माता पिता",
+   "photo": "assets/photos/gavel-dark.jpg",
+   "card": [
+    [
+     "उपभोक्ता आयोग",
+     "kicker"
+    ],
+    [
+     "माता-पिता ने",
+     "title"
+    ],
+    [
+     "शिकायत की",
+     "accent"
+    ],
+    [
+     "सेवा में कमी का केस",
+     "body"
+    ]
+   ],
+   "emoji": "⚖️"
+  },
+  {
+   "at": "फैसला आया",
+   "photo": "assets/photos/lady-justice.jpg",
+   "card": [
+    [
+     "फैसला",
+     "kicker"
+    ],
+    [
+     "92 लाख रुपये वापस",
+     "title"
+    ],
+    [
+     "12% ब्याज के साथ",
+     "accent"
+    ],
+    [
+     "ऊपर से मुआवज़ा भी",
+     "body"
+    ]
+   ],
+   "emoji": "🔥"
+  },
+  {
+   "at": "और याद",
+   "photo": "assets/photos/law-library.jpg",
+   "card": [
+    [
+     "सबसे ज़रूरी बात",
+     "kicker"
+    ],
+    [
+     "उपभोक्ता आयोग में",
+     "title"
+    ],
+    [
+     "वकील ज़रूरी नहीं",
+     "accent"
+    ],
+    [
+     "खुद शिकायत कर सकते हैं",
+     "body"
+    ]
+   ],
+   "emoji": "⚠️"
+  },
+  {
+   "at": "आपकी फीस",
+   "photo": "https://images.unsplash.com/photo-1757192420329-39acf20a12b8",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "आपकी फीस फंसी है? कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
