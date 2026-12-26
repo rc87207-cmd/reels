@@ -1,0 +1,216 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1226/r26.mp4",
+ "badge": "BREAKING NEWS",
+ "badge_emoji": "🚨",
+ "music_seed": 1226,
+ "photo_credit": "Photos: Unsplash (Jim Moriarty, Ross Stone, Shot By Joe & others)",
+ "lower_third": [
+  "Kashmir snow: 9 dead, flights cancelled",
+  "स्रोत: Deccan Herald • Kashmir Life • Reuters"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "कश्मीर में बर्फ बनी",
+    "white"
+   ],
+   [
+    "मौत! 9 की जान गई",
+    "yellow"
+   ]
+  ],
+  "emoji": "🚨"
+ },
+ "script": "कश्मीर में बर्फ बनी मौत, नौ लोगों की जान गई! पर असली सवाल, क्या आप भी पहाड़ों पर जा रहे हैं? गुरेज़ में हिमस्खलन से तीन मौतें। बनिहाल में गाड़ी पर पत्थर गिरा, ओडिशा के चार पर्यटक मारे गए। श्रीनगर की सारी उड़ानें रद्द। वैष्णो देवी यात्रा भी रोकी गई। सबसे ज़रूरी बात, बिना एंटी स्किड चेन वाली गाड़ियां लौटाई जा रही हैं। अट्ठाईस दिसंबर तक और बर्फ गिरेगी। आप जाने वाले थे? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "कश्मीर में",
+   "photo": "https://images.unsplash.com/photo-1555104876-061df4ef2c45",
+   "card": [
+    [
+     "बड़ी खबर",
+     "kicker"
+    ],
+    [
+     "कश्मीर में बर्फ",
+     "title"
+    ],
+    [
+     "9 लोगों की मौत",
+     "accent"
+    ]
+   ],
+   "emoji": "🚨"
+  },
+  {
+   "at": "पर असली",
+   "photo": "https://images.unsplash.com/photo-1584732200355-486a95263014",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "क्या आप भी",
+     "title"
+    ],
+    [
+     "पहाड़ों पर जा रहे हैं?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "गुरेज़ में",
+   "photo": "https://images.unsplash.com/photo-1678727507532-03c8122bae14",
+   "card": [
+    [
+     "गुरेज़, बांदीपोरा",
+     "kicker"
+    ],
+    [
+     "हिमस्खलन",
+     "title"
+    ],
+    [
+     "3 लोगों की मौत",
+     "accent"
+    ],
+    [
+     "एक बच्ची लापता",
+     "body"
+    ]
+   ],
+   "emoji": "🏔️"
+  },
+  {
+   "at": "बनिहाल में",
+   "photo": "https://images.unsplash.com/photo-1671492850844-9ea0e3cffae5",
+   "card": [
+    [
+     "बनिहाल",
+     "kicker"
+    ],
+    [
+     "गाड़ी पर गिरा पत्थर",
+     "title"
+    ],
+    [
+     "ओडिशा के 4 पर्यटक",
+     "accent"
+    ],
+    [
+     "मौके पर मौत",
+     "body"
+    ]
+   ],
+   "emoji": "💔"
+  },
+  {
+   "at": "श्रीनगर की",
+   "photo": "https://images.unsplash.com/photo-1595278629366-3c0185fc9b13",
+   "card": [
+    [
+     "श्रीनगर एयरपोर्ट",
+     "kicker"
+    ],
+    [
+     "सारी उड़ानें",
+     "title"
+    ],
+    [
+     "रद्द",
+     "accent"
+    ],
+    [
+     "जम्मू-श्रीनगर हाईवे बंद",
+     "body"
+    ]
+   ],
+   "emoji": "✈️"
+  },
+  {
+   "at": "वैष्णो देवी",
+   "photo": "https://images.unsplash.com/photo-1601304929807-20a7309cf391",
+   "card": [
+    [
+     "कटरा",
+     "kicker"
+    ],
+    [
+     "वैष्णो देवी यात्रा",
+     "title"
+    ],
+    [
+     "रोकी गई",
+     "accent"
+    ]
+   ],
+   "emoji": "🛑"
+  },
+  {
+   "at": "सबसे ज़रूरी",
+   "photo": "https://images.unsplash.com/photo-1743612216336-8796b169784d",
+   "card": [
+    [
+     "सबसे ज़रूरी बात",
+     "kicker"
+    ],
+    [
+     "बिना एंटी-स्किड चेन",
+     "title"
+    ],
+    [
+     "गाड़ियां लौटाई जा रहीं",
+     "accent"
+    ]
+   ],
+   "emoji": "⚠️"
+  },
+  {
+   "at": "अट्ठाईस दिसंबर",
+   "photo": "https://images.unsplash.com/photo-1549522384-d7d714b3dad7",
+   "card": [
+    [
+     "मौसम चेतावनी",
+     "kicker"
+    ],
+    [
+     "28 दिसंबर तक",
+     "title"
+    ],
+    [
+     "और बर्फ गिरेगी",
+     "accent"
+    ],
+    [
+     "निकलने से पहले रास्ता चेक करें",
+     "body"
+    ]
+   ],
+   "emoji": "❄️"
+  },
+  {
+   "at": "आप जाने",
+   "photo": "https://images.unsplash.com/photo-1613059838626-f7e2492d5ff6",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "आप जाने वाले थे? कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
