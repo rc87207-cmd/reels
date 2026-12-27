@@ -378,9 +378,11 @@ def main(spec_path):
     pimgs = []
     for _, _, s in secs:
         im = load_photo(s["photo"], cache); r = max(PW / im.width, PH / im.height)
+        if r > 1.0: print(f"WARNING low-res photo ({im.width}x{im.height}), will look blurred, use a bigger one: {s['photo']}")
         im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
         x = (im.width - PW) // 2; y = (im.height - PH) // 2
         im = ImageEnhance.Contrast(ImageEnhance.Color(im.crop((x, y, x + PW, y + PH))).enhance(1.18)).enhance(1.06)
+        im = ImageEnhance.Brightness(im).enhance(1.06).filter(ImageFilter.UnsharpMask(radius=2.2, percent=70, threshold=2))
         pimgs.append(im)
     cards = []
     for _, _, s in secs:
@@ -393,12 +395,12 @@ def main(spec_path):
         cards.append(c)
     grad = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(grad)
     for y in range(H):
-        gd.line([(0, y), (W, y)], fill=(8, 12, 30, min(235, int(40 + 190 * (y / H) ** 1.8))))
+        gd.line([(0, y), (W, y)], fill=(8, 12, 30, min(215, int(12 + 185 * (y / H) ** 2.2))))
     vign = Image.new("L", (W, H), 0); ImageDraw.Draw(vign).ellipse([-250, -150, W + 250, H + 150], fill=255)
     vign = vign.filter(ImageFilter.GaussianBlur(160))
-    vig = Image.new("RGBA", (W, H), (0, 0, 0, 150)); vig.putalpha(vign.point(lambda v: int((255 - v) * 0.55)))
+    vig = Image.new("RGBA", (W, H), (0, 0, 0, 150)); vig.putalpha(vign.point(lambda v: int((255 - v) * 0.38)))
     grad.alpha_composite(vig)
-    hookdark = Image.new("RGBA", (W, H), (5, 8, 20, 120))
+    hookdark = Image.new("RGBA", (W, H), (5, 8, 20, 85))
     leak = Image.new("RGBA", (900, 2600), (0, 0, 0, 0))
     ImageDraw.Draw(leak).rectangle([300, 0, 600, 2600], fill=(255, 210, 120, 110))
     leak = leak.filter(ImageFilter.GaussianBlur(90)).rotate(25, expand=True)
@@ -601,6 +603,11 @@ def main(spec_path):
     # ------------------------------------------------ audio mix: voice + music (ducked) + sfx
     if TEXT_MODE:
         run(f'ffmpeg -loglevel error -y -i "{work}/tight.wav" -af "highpass=f=80,afftdn=nf=-25,volume=2.2,alimiter=limit=0.9" -ar 44100 -ac 2 "{work}/voice.wav"')
+    elif AI_VOICE:   # clean studio voice: no denoise (synthetic voice has no noise), warmth + presence EQ, de-ess, even level
+        run(f'ffmpeg -loglevel error -y -i "{work}/tight.wav" -af "aresample=48000:resampler=swr:filter_size=64,highpass=f=70,'
+            f'equalizer=f=170:t=q:w=1:g=2,equalizer=f=420:t=q:w=1.1:g=-2.5,equalizer=f=3000:t=q:w=1:g=2.5,equalizer=f=7500:t=q:w=0.9:g=2,'
+            f'deesser=i=0.25,acompressor=threshold=-20dB:ratio=3:attack=8:release=140:makeup=1.5,loudnorm=I=-14:TP=-1.5:LRA=7" '
+            f'-ar 44100 -ac 2 "{work}/voice.wav"')
     else:
         run(f'ffmpeg -loglevel error -y -i "{work}/tight.wav" -af "highpass=f=80,afftdn=nf=-25,'
             f'acompressor=threshold=-20dB:ratio=3:attack=5:release=100,loudnorm=I=-14:TP=-1.5:LRA=9" -ar 44100 -ac 2 "{work}/voice.wav"')
@@ -608,7 +615,7 @@ def main(spec_path):
            "clicks": [CLICK]}
     json.dump(evj, open(f"{work}/events.json", "w"))
     run(f'python3 "{HERE}/music.py" "{work}/music.wav" {TOTAL} "{work}/events.json" {seed}')
-    mvol = 0.95 if TEXT_MODE else 0.62
+    mvol = 0.95 if TEXT_MODE else 0.5
     run(f'ffmpeg -loglevel error -y -i "{work}/voice.wav" -i "{work}/music.wav" -i "{work}/music.sfx.wav" -filter_complex '
         f'"[0]asplit=2[v][sc];[1]volume={mvol}[m];[m][sc]sidechaincompress=threshold=0.035:ratio=5:attack=15:release=300[md];'
         f'[2]volume=0.75[fx];[v][md][fx]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]" -map "[a]" "{work}/mix.wav"')
@@ -624,8 +631,8 @@ def fit_size(out, work, dur, limit_mb=18.5):
     """jsDelivr serves GitHub files only up to 20 MB -> two-pass re-encode to fit"""
     if os.path.getsize(out) <= limit_mb * 1024 * 1024: return
     vk = int(limit_mb * 8192 / dur - 170)
-    run(f'cd "{work}" && ffmpeg -loglevel error -y -i "{out}" -c:v libx264 -preset slow -b:v {vk}k -pass 1 -an -f null /dev/null && '
-        f'ffmpeg -loglevel error -y -i "{out}" -c:v libx264 -preset slow -b:v {vk}k -pass 2 -c:a copy -movflags +faststart "{work}/fit.mp4"')
+    run(f'cd "{work}" && ffmpeg -loglevel error -y -i "{out}" -c:v libx264 -preset slower -b:v {vk}k -pass 1 -an -f null /dev/null && '
+        f'ffmpeg -loglevel error -y -i "{out}" -c:v libx264 -preset slower -b:v {vk}k -pass 2 -c:a copy -movflags +faststart "{work}/fit.mp4"')
     os.replace(f"{work}/fit.mp4", out)
 
 if __name__ == "__main__":

@@ -44,6 +44,12 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
   20–26 s: the single MOST IMPORTANT point (the twist/verdict/takeaway) •
   26–30 s: memorable ending that loops back to the hook + follow line.
   Hold back the answer to the hook until 20–26 s; cut every filler word; one section/card per beat.
+- **Photo match, voice, HD (Rohit, 27 Dec 2026):** every photo must make the viewer feel "this is about exactly this news": name what each
+  section says and pick a photo showing that very place/object; before rendering, check each still against its line and replace any photo
+  that could belong to some other story. Credit/caption must say file/symbolic photo when it isn't the event itself. Photos at least
+  1275 px wide AND 2266 px tall after a 9:16 crop (make_reel.py prints WARNING if low-res: replace that photo). Best possible voice and
+  sharpest HD picture every time; a viewer who starts must not be able to leave before the end. (make_reel.py tuned the same day:
+  brighter, sharper photos, less dark overlay, clearer narrator EQ, lower music. Full render + size fit now takes ~10 min: run it in the background.)
 - **Every reel is also posted as a Story** right after the reel (Windsor action `create_story`, same video_url; stories must be 3–60 s, so keep reels under 60 s).
 - Make them as attractive as possible: real high-quality photos behind every section, animation, word-by-word captions,
   cinematic background music (original, made by `reelkit/music.py` — never copyrighted songs).
