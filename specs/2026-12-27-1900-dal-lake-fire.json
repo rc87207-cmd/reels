@@ -1,0 +1,216 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1227/r27.mp4",
+ "badge": "TRENDING NEWS",
+ "badge_emoji": "🚨",
+ "music_seed": 1227,
+ "photo_credit": "File photos: Unsplash (Bijay KC, Isa, Ankur Khandelwal & others)",
+ "lower_third": [
+  "Dal Lake fire: 7 houseboats, 9 sheds hit",
+  "स्रोत: Greater Kashmir • Amar Ujala • Daily Excelsior"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "डल झील में भीषण आग!",
+    "white"
+   ],
+   [
+    "7 हाउसबोट चपेट में",
+    "yellow"
+   ]
+  ],
+  "emoji": "🔥"
+ },
+ "script": "डल झील में भीषण आग, कुल सात हाउसबोट चपेट में! पर असली सवाल, अंदर सो रहे पर्यटकों का क्या हुआ? पच्चीस दिसंबर, सुबह साढ़े तीन बजे घाट नंबर दस पर आग भड़की। गैस सिलेंडर फटते गए, आग फैलती गई। ऊपर से बर्फबारी और अंधेरा। राहत की खबर, करीब पचास पर्यटक सुरक्षित निकाले गए। सबसे ज़रूरी सबक, हाउसबोट बुक करने से पहले आग बुझाने का इंतज़ाम पूछिए। क्या मालिकों को पूरा मुआवज़ा मिलना चाहिए? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "डल झील",
+   "photo": "https://images.unsplash.com/photo-1618325508550-951512a1e82d",
+   "card": [
+    [
+     "श्रीनगर",
+     "kicker"
+    ],
+    [
+     "डल झील में आग",
+     "title"
+    ],
+    [
+     "7 हाउसबोट चपेट में",
+     "accent"
+    ]
+   ],
+   "emoji": "🔥"
+  },
+  {
+   "at": "पर असली",
+   "photo": "https://images.unsplash.com/photo-1780036782018-2d49f377d8b2",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "करीब 50 पर्यटक",
+     "title"
+    ],
+    [
+     "उनका क्या हुआ?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "पच्चीस दिसंबर",
+   "photo": "https://images.unsplash.com/photo-1656343058836-ebc766a32a51",
+   "card": [
+    [
+     "25 दिसंबर 2026",
+     "kicker"
+    ],
+    [
+     "सुबह करीब 3:30 बजे",
+     "title"
+    ],
+    [
+     "घाट नंबर 10",
+     "accent"
+    ],
+    [
+     "7 हाउसबोट, 9 शेड को नुकसान",
+     "body"
+    ]
+   ],
+   "emoji": "⏰"
+  },
+  {
+   "at": "गैस सिलेंडर",
+   "photo": "https://images.unsplash.com/photo-1523861751938-121b5323b48b",
+   "card": [
+    [
+     "आग क्यों फैली",
+     "kicker"
+    ],
+    [
+     "गैस सिलेंडर फटे",
+     "title"
+    ],
+    [
+     "नावें पास-पास थीं",
+     "accent"
+    ]
+   ],
+   "emoji": "💥"
+  },
+  {
+   "at": "ऊपर से",
+   "photo": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d",
+   "card": [
+    [
+     "मुश्किल बचाव",
+     "kicker"
+    ],
+    [
+     "बर्फबारी और अंधेरा",
+     "title"
+    ],
+    [
+     "8 मिनट में दमकल",
+     "accent"
+    ]
+   ],
+   "emoji": "🚒"
+  },
+  {
+   "at": "राहत की",
+   "photo": "https://images.unsplash.com/photo-1780036948683-d20b1bde5afd",
+   "card": [
+    [
+     "राहत की खबर",
+     "kicker"
+    ],
+    [
+     "सभी पर्यटक",
+     "title"
+    ],
+    [
+     "सुरक्षित निकाले गए",
+     "accent"
+    ],
+    [
+     "किसी की मौत की खबर नहीं",
+     "body"
+    ]
+   ],
+   "emoji": "🙏"
+  },
+  {
+   "at": "सबसे ज़रूरी",
+   "photo": "https://images.unsplash.com/photo-1712640379137-6d2532f887a7",
+   "card": [
+    [
+     "सबसे ज़रूरी सबक",
+     "kicker"
+    ],
+    [
+     "बुकिंग से पहले पूछें",
+     "title"
+    ],
+    [
+     "आग बुझाने का इंतज़ाम",
+     "accent"
+    ],
+    [
+     "और बाहर निकलने का रास्ता",
+     "body"
+    ]
+   ],
+   "emoji": "⚠️"
+  },
+  {
+   "at": "क्या मालिकों",
+   "photo": "https://images.unsplash.com/photo-1780036783115-14de08f0df2e",
+   "card": [
+    [
+     "आपकी राय",
+     "kicker"
+    ],
+    [
+     "मालिकों को",
+     "title"
+    ],
+    [
+     "पूरा मुआवज़ा मिले?",
+     "accent"
+    ],
+    [
+     "मंत्री ने नुकसान के आकलन का आदेश दिया",
+     "body"
+    ]
+   ],
+   "emoji": "💬"
+  },
+  {
+   "at": "फॉलो करें",
+   "photo": "https://images.unsplash.com/photo-1707381076957-ec19b90e9cbe",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "अपनी राय कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
