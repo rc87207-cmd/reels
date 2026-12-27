@@ -23,9 +23,9 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
   End every script with one short question inviting comments ("आपकी राय क्या है? कमेंट में बताइए।") before the follow line,
   and put a comment question in the caption too.
 - Voice lessons: "शेयर" is heard as "शेर"; "पैसा वापस। न मिले" was heard as "पैसा वापस ना मिले" (meaning flipped) — rephrase such spots.
-- **Content (Rohit, 11 Dec 2026, replaces the old fixed order):** Claude decides what goes in each slot by what is most
-  important / trending at that time. News does NOT have to be law-related (any important Indian news; legal angle only
-  where natural). Law explainers or judgments only when they are the better pick that day. Stay politically neutral.
+- **Content (Rohit, 27 Dec 2026, replaces earlier content rules):** the reel is ALWAYS about what is trending right now in India or
+  the world, whatever the subject (sports, films, viral topics, tech, money, weather, crime, courts, world…). Law explainers or
+  judgments only when they are themselves trending. Facts must be verified; stay politically neutral; never re-upload others' videos.
 - **Voice clarity (Rohit, 11 Dec 2026):** avoid acronyms (NIA, AIIMS…) and sound-alike words in scripts, use
   `"tts_speed": 0.95`, and check `work/voice.wav` with faster_whisper against the script before pushing.
 - **Look (Rohit, 11 Dec 2026: old videos "attractive nahi")**: v3 design (dark glass cards, red kicker pill, big yellow
