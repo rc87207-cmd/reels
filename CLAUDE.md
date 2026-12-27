@@ -14,9 +14,11 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
   change every 4–7 s with different transitions, gold "sticker" pop-ups for every number/section, word-by-word
   captions, camera shake on hits, follow-button tap animation at the end, flash at the very end so the loop restarts.
   Scripts should open with the hook sentence directly (no "नमस्कार" first) and keep reels 30–55 s.
-- **ONLY 1 REEL A DAY — never more than one (Rohit, 15 Dec 2026; replaces the old 3 reels at 8/13/19).** Claude picks the
-  topic and the time; currently made at 17:52 IST and posted ON TIME at **19:00 IST** (best evening reach) by two scheduled tasks.
-  Comment replies: **STOPPED (Rohit, 16 Dec 2026)** — comments task and old 3-reels evening task are both disabled to save usage. Only the 17:52 make + 19:00 post tasks run. Don't re-enable without Rohit asking.
+- **ONLY 1 REEL A DAY — never more than one (Rohit, 15 Dec 2026; replaces the old 3 reels at 8/13/19).** **Post when it trends (Rohit, 27 Dec 2026):**
+  as soon as something big is trending in India or the world, make and post the reel right then; no fixed posting time. One scheduled task checks
+  at 09:23, 12:23, 15:23 and 18:23 IST, makes AND posts; the 18:23 run always posts if nothing went out that day. The 19:00 posting task is OFF.
+  After posting, write `state/posting/YYYY-MM-DD-posted.json` with `"already_posted": true`; check it and Windsor get_action_history before any post.
+  Comment replies: **STOPPED (Rohit, 16 Dec 2026)** — comments task and old 3-reels evening task are both disabled to save usage. Only the trending-check task runs. Don't re-enable without Rohit asking.
 - **Goal (Rohit, 15 Dec 2026):** good views AND comments; whoever starts watching must watch to the end; voice must be clear.
   End every script with one short question inviting comments ("आपकी राय क्या है? कमेंट में बताइए।") before the follow line,
   and put a comment question in the caption too.
