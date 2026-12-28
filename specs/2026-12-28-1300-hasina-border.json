@@ -1,0 +1,212 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1228/r28.mp4",
+ "badge": "BREAKING NEWS",
+ "badge_emoji": "🚨",
+ "music_seed": 1228,
+ "photo_credit": "Symbolic photos: Unsplash (engin akyurt, Kristiina Klaas, Md Arafat Ul Alam & others)",
+ "lower_third": [
+  "Sheikh Hasina at Petrapole: 'I will return today'",
+  "स्रोत: Reuters • PTI • 28.12.2026"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "मौत की सज़ा पा चुकी",
+    "white"
+   ],
+   [
+    "पूर्व PM सरहद पर!",
+    "yellow"
+   ]
+  ],
+  "emoji": "🚨"
+ },
+ "script": "मौत की सज़ा पा चुकी पूर्व प्रधानमंत्री, आज खुद सरहद पर पहुँचीं! पर सरहद पार करते ही क्या होगा? शेख हसीना, अगस्त दो हज़ार चौबीस से भारत में थीं। आज पेट्रापोल बॉर्डर पर बोलीं, मैं आज ही लौटूँगी। उधर बांग्लादेश ने रास्ते में ट्रक खड़े कर दिए। सबसे बड़ी बात, वहाँ की अदालत उन्हें मौत की सज़ा सुना चुकी है। और सरकार कहती है, आते ही गिरफ़्तारी। आपकी राय, ये घर वापसी है या बड़ा जोखिम? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "मौत की",
+   "photo": "https://images.unsplash.com/photo-1676970132913-e3db8e8493c3",
+   "card": [
+    [
+     "बांग्लादेश",
+     "kicker"
+    ],
+    [
+     "पूर्व प्रधानमंत्री",
+     "title"
+    ],
+    [
+     "आज सरहद पर",
+     "accent"
+    ]
+   ],
+   "emoji": "🚨"
+  },
+  {
+   "at": "पर सरहद",
+   "photo": "https://images.unsplash.com/photo-1773358939246-997af4b3bb7d",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "सरहद पार करते ही",
+     "title"
+    ],
+    [
+     "क्या होगा?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "शेख हसीना",
+   "photo": "https://images.unsplash.com/photo-1653932133705-851f4547eb2b",
+   "card": [
+    [
+     "अगस्त 2024 से",
+     "kicker"
+    ],
+    [
+     "शेख हसीना",
+     "title"
+    ],
+    [
+     "भारत में थीं",
+     "accent"
+    ],
+    [
+     "छात्र आंदोलन के बाद देश छोड़ा था",
+     "body"
+    ]
+   ],
+   "emoji": "📍"
+  },
+  {
+   "at": "आज पेट्रापोल",
+   "photo": "https://images.unsplash.com/photo-1784385754279-187277a6f823",
+   "card": [
+    [
+     "28 दिसंबर 2026",
+     "kicker"
+    ],
+    [
+     "पेट्रापोल बॉर्डर",
+     "title"
+    ],
+    [
+     "मैं आज ही लौटूँगी",
+     "accent"
+    ],
+    [
+     "पश्चिम बंगाल",
+     "body"
+    ]
+   ],
+   "emoji": "🛂"
+  },
+  {
+   "at": "उधर बांग्लादेश",
+   "photo": "https://images.unsplash.com/photo-1705158698950-85f0882d8bb6",
+   "card": [
+    [
+     "बेनापोल, बांग्लादेश",
+     "kicker"
+    ],
+    [
+     "रास्ते में ट्रक",
+     "title"
+    ],
+    [
+     "1,500+ सुरक्षाकर्मी तैनात",
+     "accent"
+    ]
+   ],
+   "emoji": "🛑"
+  },
+  {
+   "at": "सबसे बड़ी",
+   "photo": "https://images.unsplash.com/photo-1711003596872-aa68f08a4b8e",
+   "card": [
+    [
+     "सबसे बड़ी बात",
+     "kicker"
+    ],
+    [
+     "नवंबर 2025",
+     "title"
+    ],
+    [
+     "मौत की सज़ा",
+     "accent"
+    ],
+    [
+     "हसीना फैसले को राजनीतिक बताती हैं",
+     "body"
+    ]
+   ],
+   "emoji": "⚖️"
+  },
+  {
+   "at": "और सरकार",
+   "photo": "https://images.unsplash.com/photo-1771240550737-1a1c81bfadf0",
+   "card": [
+    [
+     "बांग्लादेश सरकार",
+     "kicker"
+    ],
+    [
+     "आते ही",
+     "title"
+    ],
+    [
+     "गिरफ़्तारी",
+     "accent"
+    ]
+   ],
+   "emoji": "⛓️"
+  },
+  {
+   "at": "आपकी राय",
+   "photo": "https://images.unsplash.com/photo-1649826053559-8aa3b833e905",
+   "card": [
+    [
+     "आपकी राय",
+     "kicker"
+    ],
+    [
+     "घर वापसी",
+     "title"
+    ],
+    [
+     "या बड़ा जोखिम?",
+     "accent"
+    ]
+   ],
+   "emoji": "💬"
+  },
+  {
+   "at": "फॉलो करें",
+   "photo": "https://images.unsplash.com/photo-1786640063844-36d32d073b71",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "अपनी राय कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
