@@ -1,0 +1,212 @@
+{
+ "voice": "tts:piper:hi_IN-rohan-medium",
+ "tts_speed": 0.95,
+ "out": "/home/claude/work/1229/r29.mp4",
+ "badge": "BREAKING NEWS",
+ "badge_emoji": "🚨",
+ "music_seed": 1229,
+ "photo_credit": "Symbolic/file photos: Unsplash (Alex Azabache, Bernd Dittrich, Tyler Hardie, Smithsonian, Ayush Design, Maxim Klimashin, Kristin Kenney, Alessandro Sacchi, Mauro Lima)",
+ "lower_third": [
+  "US strike on Havana, Cuba cuts ties",
+  "स्रोत: AP • Al Jazeera • 28.12.2026"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "अमेरिका ने",
+    "white"
+   ],
+   [
+    "क्यूबा पर हमला किया!",
+    "yellow"
+   ]
+  ],
+  "emoji": "🚨"
+ },
+ "script": "अमेरिका ने क्यूबा पर हमला कर दिया! पर असली सवाल, क्या ये हमला कानूनी था? सोमवार तड़के, अमेरिकी लड़ाकू विमानों ने हवाना के शिपयार्ड को निशाना बनाया। ट्रंप बोले, वहाँ हमलावर ड्रोन बन रहे थे। क्यूबा ने आरोप ठुकराया, अमेरिका से रिश्ते तोड़ दिए। सबसे अहम बात, संयुक्त राष्ट्र का चार्टर दूसरे देश पर हमले से रोकता है। छूट सिर्फ़ आत्मरक्षा, या सुरक्षा परिषद की मंज़ूरी पर। आपकी राय, आत्मरक्षा या हमला? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "अमेरिका ने",
+   "photo": "https://images.unsplash.com/photo-1568322445389-495f4a7d20d4",
+   "card": [
+    [
+     "हवाना, क्यूबा",
+     "kicker"
+    ],
+    [
+     "अमेरिका का हमला",
+     "title"
+    ],
+    [
+     "60 साल बाद सीधा टकराव",
+     "accent"
+    ]
+   ],
+   "emoji": "🚨"
+  },
+  {
+   "at": "पर असली",
+   "photo": "https://images.unsplash.com/photo-1673296630925-a16a5592cc14",
+   "card": [
+    [
+     "असली सवाल",
+     "kicker"
+    ],
+    [
+     "क्या ये हमला",
+     "title"
+    ],
+    [
+     "कानूनी था?",
+     "accent"
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "at": "सोमवार तड़के",
+   "photo": "https://images.unsplash.com/photo-1776457613777-830364b95c6f",
+   "card": [
+    [
+     "28 दिसंबर, तड़के",
+     "kicker"
+    ],
+    [
+     "लड़ाकू विमान",
+     "title"
+    ],
+    [
+     "हवाना शिपयार्ड पर हमला",
+     "accent"
+    ],
+    [
+     "प्रतीकात्मक तस्वीर",
+     "body"
+    ]
+   ],
+   "emoji": "✈️"
+  },
+  {
+   "at": "ट्रंप बोले",
+   "photo": "https://images.unsplash.com/photo-1777384574910-1b37dc676577",
+   "card": [
+    [
+     "अमेरिका का दावा",
+     "kicker"
+    ],
+    [
+     "हमलावर ड्रोन",
+     "title"
+    ],
+    [
+     "वहाँ बन रहे थे",
+     "accent"
+    ],
+    [
+     "कोई सबूत सार्वजनिक नहीं",
+     "body"
+    ]
+   ],
+   "emoji": "🛸"
+  },
+  {
+   "at": "क्यूबा ने",
+   "photo": "https://images.unsplash.com/photo-1786640008440-c131fe4284e8",
+   "card": [
+    [
+     "क्यूबा का जवाब",
+     "kicker"
+    ],
+    [
+     "आरोप झूठे",
+     "title"
+    ],
+    [
+     "रिश्ते तोड़े",
+     "accent"
+    ]
+   ],
+   "emoji": "💔"
+  },
+  {
+   "at": "सबसे अहम",
+   "photo": "https://images.unsplash.com/photo-1761301643520-49c1ee626e72",
+   "card": [
+    [
+     "सबसे अहम बात",
+     "kicker"
+    ],
+    [
+     "संयुक्त राष्ट्र चार्टर",
+     "title"
+    ],
+    [
+     "अनुच्छेद 2(4)",
+     "accent"
+    ],
+    [
+     "दूसरे देश पर बल प्रयोग मना",
+     "body"
+    ]
+   ],
+   "emoji": "⚖️"
+  },
+  {
+   "at": "छूट सिर्फ़",
+   "photo": "https://images.unsplash.com/photo-1788045403840-da7557485162",
+   "card": [
+    [
+     "छूट सिर्फ़ दो",
+     "kicker"
+    ],
+    [
+     "आत्मरक्षा",
+     "title"
+    ],
+    [
+     "या सुरक्षा परिषद की मंज़ूरी",
+     "accent"
+    ]
+   ],
+   "emoji": "🛡️"
+  },
+  {
+   "at": "आपकी राय",
+   "photo": "https://images.unsplash.com/photo-1760630219439-d907de89e3fb",
+   "card": [
+    [
+     "आपकी राय",
+     "kicker"
+    ],
+    [
+     "आत्मरक्षा",
+     "title"
+    ],
+    [
+     "या हमला?",
+     "accent"
+    ]
+   ],
+   "emoji": "💬"
+  },
+  {
+   "at": "फॉलो करें",
+   "photo": "https://images.unsplash.com/photo-1683229870981-8198d628aca8",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "अपनी राय कमेंट करें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
