@@ -21,3 +21,7 @@ for ext in onnx onnx.json; do
   [ -f ~/.cache/piper/hi_IN-rohan-medium.$ext ] || curl -sfL -o ~/.cache/piper/hi_IN-rohan-medium.$ext "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.$ext"
 done
 echo "piper narrator ready"
+
+# main narrator since 27 Dec 2026: Supertonic 3 (44.1 kHz natural Hindi)
+pip install -q --break-system-packages supertonic >/dev/null 2>&1 || true
+python3 -c "from supertonic import TTS; TTS(model='supertonic-3', auto_download=True)" >/dev/null 2>&1 && echo "supertonic narrator ready"

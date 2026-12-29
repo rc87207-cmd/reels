@@ -236,7 +236,16 @@ def narrate(script, voice, work, speed=1.06):
     import soundfile as sf
     sents = [x.strip() for x in re.findall(r"[^।?!]+[।?!]?", script) if x.strip()]
     parts = []
-    if voice.startswith("piper:"):
+    if voice.startswith("st:"):   # Supertonic 3 (44.1 kHz, natural Hindi; styles M1-M5, F1-F5), e.g. "tts:st:M5"
+        from supertonic import TTS
+        tts = TTS(model="supertonic-3", auto_download=True); sr = tts.sample_rate
+        style = tts.get_voice_style(voice_name=voice[3:])
+        for s in sents:
+            w, _ = tts.synthesize(tts_text(s), voice_style=style, lang="hi", total_steps=16, speed=speed)
+            w = np.squeeze(w).astype(np.float32); on = np.where(np.abs(w) > 0.01)[0]
+            if len(on): w = w[max(0, on[0] - int(sr * .04)): on[-1] + int(sr * .10)]
+            parts.append(w); parts.append(np.zeros(int(sr * (0.30 if s.endswith("?") else 0.22))))
+    elif voice.startswith("piper:"):
         from piper import PiperVoice, SynthesisConfig
         pv = PiperVoice.load(f"{PIPER_DIR}/{voice[6:]}.onnx"); sr = pv.config.sample_rate
         cfg = SynthesisConfig(length_scale=1.0 / speed, noise_scale=0.55, noise_w_scale=0.6)
@@ -603,11 +612,8 @@ def main(spec_path):
     # ------------------------------------------------ audio mix: voice + music (ducked) + sfx
     if TEXT_MODE:
         run(f'ffmpeg -loglevel error -y -i "{work}/tight.wav" -af "highpass=f=80,afftdn=nf=-25,volume=2.2,alimiter=limit=0.9" -ar 44100 -ac 2 "{work}/voice.wav"')
-    elif AI_VOICE:   # clean studio voice: no denoise (synthetic voice has no noise), warmth + presence EQ, de-ess, even level
-        run(f'ffmpeg -loglevel error -y -i "{work}/tight.wav" -af "aresample=48000:resampler=swr:filter_size=64,highpass=f=70,'
-            f'equalizer=f=170:t=q:w=1:g=2,equalizer=f=420:t=q:w=1.1:g=-2.5,equalizer=f=3000:t=q:w=1:g=2.5,equalizer=f=7500:t=q:w=0.9:g=2,'
-            f'deesser=i=0.25,acompressor=threshold=-20dB:ratio=3:attack=8:release=140:makeup=1.5,loudnorm=I=-14:TP=-1.5:LRA=7" '
-            f'-ar 44100 -ac 2 "{work}/voice.wav"')
+    elif AI_VOICE:   # keep the narrator natural: no EQ, no denoise, no compression, only level
+        run(f'ffmpeg -loglevel error -y -i "{work}/tight.wav" -af "highpass=f=60,loudnorm=I=-15:TP=-1.5:LRA=11" -ar 44100 -ac 2 "{work}/voice.wav"')
     else:
         run(f'ffmpeg -loglevel error -y -i "{work}/tight.wav" -af "highpass=f=80,afftdn=nf=-25,'
             f'acompressor=threshold=-20dB:ratio=3:attack=5:release=100,loudnorm=I=-14:TP=-1.5:LRA=9" -ar 44100 -ac 2 "{work}/voice.wav"')
@@ -615,10 +621,11 @@ def main(spec_path):
            "clicks": [CLICK]}
     json.dump(evj, open(f"{work}/events.json", "w"))
     run(f'python3 "{HERE}/music.py" "{work}/music.wav" {TOTAL} "{work}/events.json" {seed}')
-    mvol = 0.95 if TEXT_MODE else 0.5
+    mvol = 0.95 if TEXT_MODE else float(spec.get("music_volume", 0.10))   # loud music buried the voice (27 Dec 2026)
+    fxvol = 0.75 if TEXT_MODE else 0.35
     run(f'ffmpeg -loglevel error -y -i "{work}/voice.wav" -i "{work}/music.wav" -i "{work}/music.sfx.wav" -filter_complex '
-        f'"[0]asplit=2[v][sc];[1]volume={mvol}[m];[m][sc]sidechaincompress=threshold=0.035:ratio=5:attack=15:release=300[md];'
-        f'[2]volume=0.75[fx];[v][md][fx]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]" -map "[a]" "{work}/mix.wav"')
+        f'"[0]asplit=2[v][sc];[1]volume={mvol}[m];[m][sc]sidechaincompress=threshold=0.035:ratio=3:attack=30:release=500[md];'
+        f'[2]volume={fxvol}[fx];[v][md][fx]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]" -map "[a]" "{work}/mix.wav"')
     run(f'ffmpeg -loglevel error -y -i "{work}/video.mp4" -i "{work}/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k '
         f'-shortest -movflags +faststart "{work}/final_tmp.mp4"')
     os.replace(f"{work}/final_tmp.mp4", out)

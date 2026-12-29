@@ -6,7 +6,9 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 
 ## Fixed rules from Rohit
 - **Voice priority (Rohit, 9 Dec 2026):** 1) Rohit's own recording if he sends one; 2) otherwise a **narrator voice**
-  (**`tts:piper:hi_IN-rohan-medium`** since 11 Dec 2026 — smooth native Hindi, clearly a different person, NOT Rohit;
+  (**`"voice": "tts:st:M5"`, `"tts_speed": 1.05`** since 29 Dec 2026: Supertonic 3, 44.1 kHz, clearly a different person, NOT Rohit.
+  Rohit said on 27 Dec that the old Piper voice "clear nahi, ajeeb" sounded; main cause was loud music. Music stays at 0.10 (make_reel.py default),
+  no EQ/denoise on the narrator. He has samples of M5 (Awaaz 1), M2 (Awaaz 2), F1 (Awaaz 3); if he picks another, change it here. Piper `tts:piper:hi_IN-rohan-medium` is only a fallback;
   the old Kokoro voices `tts:hm_psi` sounded choppy/"atak atak" to Rohit, don't use them); text mode only if narration fails.
   Never imitate or clone Rohit's voice. Reels with the narrator voice are posted with `is_ai_generated: true`
   (Instagram AI label) and the credit line says "AI voice" (make_reel.py does this; see `<out>.meta.json`).
@@ -26,8 +28,7 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 - **Content (Rohit, 27 Dec 2026, replaces earlier content rules):** the reel is ALWAYS about what is trending right now in India or
   the world, whatever the subject (sports, films, viral topics, tech, money, weather, crime, courts, world…). Law explainers or
   judgments only when they are themselves trending. Facts must be verified; stay politically neutral; never re-upload others' videos.
-- **Voice clarity (Rohit, 11 Dec 2026):** avoid acronyms (NIA, AIIMS…) and sound-alike words in scripts, use
-  `"tts_speed": 0.95`, and check `work/voice.wav` with faster_whisper against the script before pushing.
+- **Voice clarity (Rohit, 11 Dec 2026):** avoid acronyms (NIA, AIIMS…) and sound-alike words in scripts, and check `work/voice.wav` with faster_whisper against the script before pushing.
 - **Look (Rohit, 11 Dec 2026: old videos "attractive nahi")**: v3 design (dark glass cards, red kicker pill, big yellow
   captions with highlighted word). Use DIFFERENT topic-relevant Unsplash photos per section every day (e.g. handcuffs,
   jail corridor, police tape) — not the same few assets/photos. Check stills critically before the full render.
@@ -61,7 +62,7 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 - Talk to Rohit in simple Hinglish. He is not technical: give step-by-step, short instructions.
 
 ## If Rohit does not send recordings (his instruction, 9 Dec 2026)
-Rohit cannot always record. Then build the reel with the **narrator voice**: spec `"voice": "tts:piper:hi_IN-rohan-medium"`. Add `"hook": {"lines": [["…","white"],["…","yellow"]], "emoji": "🚨"}`,
+Rohit cannot always record. Then build the reel with the **narrator voice**: spec `"voice": "tts:st:M5"`, `"tts_speed": 1.05`. Add `"hook": {"lines": [["…","white"],["…","yellow"]], "emoji": "🚨"}`,
 `"badge_emoji"`, and an `"emoji"` per section (see specs/). Name it `YYYY-MM-DD-HHMM-topic-ai.mp4`.
 Last-resort **text mode** (no narration): same script as animated text, starting with a real clip of Rohit's own voice:
 `"voice": null, "intro_voice": "assets/voice/intro_namaste_only.wav", "intro_text": "नमस्कार दोस्तों"`
