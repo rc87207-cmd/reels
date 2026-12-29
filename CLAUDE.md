@@ -8,7 +8,7 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 - **Voice priority (Rohit, 9 Dec 2026):** 1) Rohit's own recording if he sends one; 2) otherwise a **narrator voice**
   (**`"voice": "tts:st:M5"`, `"tts_speed": 1.05`** since 29 Dec 2026: Supertonic 3, 44.1 kHz, clearly a different person, NOT Rohit.
   Rohit said on 27 Dec that the old Piper voice "clear nahi, ajeeb" sounded; main cause was loud music. Music stays at 0.10 (make_reel.py default),
-  no EQ/denoise on the narrator. He has samples of M5 (Awaaz 1), M2 (Awaaz 2), F1 (Awaaz 3); if he picks another, change it here. Piper `tts:piper:hi_IN-rohan-medium` is only a fallback;
+  no EQ/denoise on the narrator. **Rohit approved M5 ("Awaaz 1") on 29 Dec 2026: always use it, don't change it unless he asks.** Piper `tts:piper:hi_IN-rohan-medium` is only a fallback;
   the old Kokoro voices `tts:hm_psi` sounded choppy/"atak atak" to Rohit, don't use them); text mode only if narration fails.
   Never imitate or clone Rohit's voice. Reels with the narrator voice are posted with `is_ai_generated: true`
   (Instagram AI label) and the credit line says "AI voice" (make_reel.py does this; see `<out>.meta.json`).
