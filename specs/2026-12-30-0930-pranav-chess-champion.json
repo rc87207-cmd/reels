@@ -1,0 +1,40 @@
+{
+ "voice": "tts:st:M5",
+ "tts_speed": 1.05,
+ "out": "/home/claude/work/1230/r30.mp4",
+ "badge": "TRENDING",
+ "badge_emoji": "♟️",
+ "music_seed": 1230,
+ "photo_credit": "Symbolic/file photos: Unsplash (Sasun Bughdaryan, Piotr Makowski, Meriç Dağlı, Appu Gopi, Hassan Pasha, Devansh Bose, Giorgio Trovato, Felix Mittermeier)",
+ "lower_third": [
+  "Pranav V wins FIDE World Rapid 2026",
+  "स्रोत: Chess.com • FIDE • 28.12.2026"
+ ],
+ "hook": {
+  "lines": [["20 साल का भारतीय","white"],["कार्लसन से आगे!","yellow"]],
+  "emoji": "♟️"
+ },
+ "script": "बीस साल के भारतीय लड़के ने मैग्नस कार्लसन को पीछे छोड़ दिया! पर ये हुआ कैसे, और कौन सा खिताब मिला? इस्तांबुल में विश्व रैपिड शतरंज चैंपियनशिप हुई। चेन्नई के प्रणव वेंकटेश ने तेरह बाज़ियों में दस अंक बनाए, और एक भी बाज़ी नहीं हारे। आखिरी बाज़ी में उन्होंने प्रज्ञानानंद को हराया। कार्लसन आधे अंक से पीछे रह गए। सबसे बड़ी बात, विश्वनाथन आनंद के बाद ये ताज जीतने वाले वो दूसरे भारतीय पुरुष हैं। इनाम मिला सत्तर हज़ार यूरो। क्या अगला विश्व चैंपियन भारत से होगा? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {"at": "बीस साल", "photo": "https://images.unsplash.com/photo-1767972463898-e763a9f14995",
+   "card": [["विश्व रैपिड शतरंज","kicker"],["20 साल का भारतीय","title"],["कार्लसन से आगे","accent"]], "emoji": "🏆"},
+  {"at": "पर ये", "photo": "https://images.unsplash.com/photo-1560174038-da43ac74f01b",
+   "card": [["असली सवाल","kicker"],["ये हुआ कैसे?","title"],["कौन सा खिताब?","accent"]], "emoji": "❓"},
+  {"at": "इस्तांबुल में", "photo": "https://images.unsplash.com/photo-1564407727371-3eece6c58961",
+   "card": [["इस्तांबुल, तुर्किये","kicker"],["विश्व रैपिड चैंपियनशिप","title"],["26 से 28 दिसंबर","accent"]], "emoji": "📍"},
+  {"at": "चेन्नई के", "photo": "https://images.unsplash.com/photo-1637080618498-b4a1cad84ae0",
+   "card": [["चेन्नई के प्रणव वेंकटेश","kicker"],["13 में से 10 अंक","title"],["एक भी हार नहीं","accent"]], "emoji": "🔥"},
+  {"at": "आखिरी बाज़ी", "photo": "https://images.unsplash.com/photo-1768839722425-4f209a3e4fda",
+   "card": [["आखिरी बाज़ी","kicker"],["प्रज्ञानानंद को मात","title"],["लगातार 3 जीत","accent"]], "emoji": "♟️"},
+  {"at": "कार्लसन आधे", "photo": "https://images.unsplash.com/photo-1586165368502-1bad197a6461",
+   "card": [["नतीजा","kicker"],["कार्लसन दूसरे नंबर पर","title"],["सिर्फ़ आधा अंक पीछे","accent"]], "emoji": "⚡"},
+  {"at": "सबसे बड़ी", "photo": "https://images.unsplash.com/photo-1643603425062-29a8ca831d18",
+   "card": [["सबसे बड़ी बात","kicker"],["आनंद के बाद","title"],["दूसरे भारतीय पुरुष चैंपियन","accent"]], "emoji": "🇮🇳"},
+  {"at": "इनाम मिला", "photo": "https://images.unsplash.com/photo-1578269174936-2709b6aeb913",
+   "card": [["इनाम","kicker"],["70,000 यूरो","title"],["पहला विश्व रैपिड खिताब","accent"]], "emoji": "💰"},
+  {"at": "क्या अगला", "photo": "https://images.unsplash.com/photo-1773047746723-70c6e5534a50",
+   "card": [["आपकी राय","kicker"],["अगला विश्व चैंपियन","title"],["भारत से?","accent"]], "emoji": "💬"},
+  {"at": "फॉलो करें", "photo": "https://images.unsplash.com/photo-1528819622765-d6bcf132f793",
+   "card": [["Follow करें","title"],["@rohit_tec_legal","handle"],["अपनी राय कमेंट करें","body"]], "emoji": "🔔"}
+ ]
+}
