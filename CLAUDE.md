@@ -5,6 +5,12 @@ account **rohit_tec_legal** (id 17841474775637019) through the **Windsor.ai** co
 (connector `instagram`, action `create_video_post`).
 
 ## Fixed rules from Rohit
+- **SHARE FIRST (Rohit, 30 Dec 2026: "reels is hisab se banao ki log share karne par majboor ho jaayein, view bhi badhe"; method is up to Claude):**
+  shares decide reach (Kashmir snow alert 26 Dec: 18,460 views, 231 shares; 0-share reels: 28-160 views). Among trending topics pick the one
+  an ordinary Indian would forward to family/friends ("dekh, tere kaam ka hai"): money, safety, travel, rules/deadlines, scams, rights, proud
+  Indian moments. Avoid foreign/party politics and pure reporting. Script: hook to "आप" naming who it is for, numbered checklist points, one
+  screenshot-worthy takeaway card, then a share line naming whom to send it to ("…उसे ये वीडियो अभी भेजिए।", say "भेजिए", never "शेयर"),
+  comment question, follow line. Caption line 2: "📲 <who> को ये रील ज़रूर भेजें", plus "📌 Save करें". Track results in state/performance.md.
 - **Voice priority (Rohit, 9 Dec 2026):** 1) Rohit's own recording if he sends one; 2) otherwise a **narrator voice**
   (**`"voice": "tts:st:M5"`, `"tts_speed": 1.05`** since 29 Dec 2026: Supertonic 3, 44.1 kHz, clearly a different person, NOT Rohit.
   Rohit said on 27 Dec that the old Piper voice "clear nahi, ajeeb" sounded; main cause was loud music. Music stays at 0.10 (make_reel.py default),
