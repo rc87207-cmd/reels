@@ -496,6 +496,7 @@ def main(spec_path):
         a0, a1 = S[k]; u = (t - a0) / max(0.01, a1 - a0)
         z = (1.0 + 0.12 * u) if k % 2 == 0 else (1.12 - 0.12 * u)
         if t < HOOK_END: z = 1.0 + 0.18 * (1 - eo(t / 0.6)) + 0.05 * (t / HOOK_END)
+        z = min(1.25, max(0.95, z))  # guard: very short sections made z tiny/negative (crash 30 Dec 2026)
         cw, ch = int(W * 1.18 / z), int(H * 1.18 / z)
         sway = (PW - cw) / 2
         x = sway + sway * 0.6 * math.sin(u * math.pi - math.pi / 2) * (1 if k % 3 else -1) + dx

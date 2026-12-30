@@ -1,0 +1,223 @@
+{
+ "voice": "tts:st:M5",
+ "tts_speed": 1.05,
+ "out": "/home/claude/work/nye/nye.mp4",
+ "badge": "ALERT",
+ "badge_emoji": "🚨",
+ "music_seed": 1231,
+ "photo_credit": "Symbolic photos: Unsplash (Narbeh, Adam Jaime, Scott Rodgerson, Tu Ngoc Minh, Vlad Ionita, Max Fleischmann, yahdi yasya, Fotis Fotopoulos, Kelly Sikkema, Fidel Fernando)",
+ "lower_third": [
+  "Motor Vehicles Act, Section 185",
+  "स्रोत: मोटर वाहन अधिनियम • Telangana Today 26.12.2026"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "31 दिसंबर की पार्टी?",
+    "white"
+   ],
+   [
+    "ये वीडियो पूरा देखिए",
+    "yellow"
+   ]
+  ],
+  "emoji": "🚨"
+ },
+ "script": "इकतीस दिसंबर की पार्टी में जा रहे हैं? ये वीडियो पूरा देखिए। एक पैग, और नया साल थाने में? हैदराबाद से बेंगलुरु तक पुलिस शराब की खास जाँच कर रही है। पहली बात, खून में सीमा से ज़्यादा शराब मिली, तो केस बनेगा। दूसरी बात, पहली बार में दस हज़ार जुर्माना, या छह महीने तक जेल, या दोनों। तीसरी बात, दोबारा पकड़े गए, तो दो साल तक जेल। सबसे ज़रूरी, पीकर गाड़ी मत चलाइए। कैब लीजिए, या चाबी दोस्त को दीजिए। पार्टी जाने वाले हर दोस्त को ये वीडियो अभी भेजिए। आप नया साल कहाँ मना रहे हैं? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "इकतीस दिसंबर",
+   "photo": "https://images.unsplash.com/photo-1765890452431-c421b06f3c02",
+   "card": [
+    [
+     "नए साल की पार्टी",
+     "kicker"
+    ],
+    [
+     "31 दिसंबर की रात",
+     "title"
+    ],
+    [
+     "ये गलती मत करना",
+     "accent"
+    ]
+   ],
+   "emoji": "🎉"
+  },
+  {
+   "at": "एक पैग",
+   "photo": "https://images.unsplash.com/photo-1470337458703-46ad1756a187",
+   "card": [
+    [
+     "सिर्फ़ एक पैग",
+     "kicker"
+    ],
+    [
+     "नया साल",
+     "title"
+    ],
+    [
+     "थाने में?",
+     "accent"
+    ]
+   ],
+   "emoji": "😱"
+  },
+  {
+   "at": "हैदराबाद से",
+   "photo": "https://images.unsplash.com/photo-1608095476825-d4e0f916372f",
+   "card": [
+    [
+     "पुलिस अलर्ट",
+     "kicker"
+    ],
+    [
+     "शराब की खास जाँच",
+     "title"
+    ],
+    [
+     "हैदराबाद से बेंगलुरु तक",
+     "accent"
+    ]
+   ],
+   "emoji": "👮"
+  },
+  {
+   "at": "पहली बात",
+   "photo": "https://images.unsplash.com/photo-1660236517583-ed871cb006aa",
+   "card": [
+    [
+     "पहली बात",
+     "kicker"
+    ],
+    [
+     "100 ml खून में",
+     "title"
+    ],
+    [
+     "30 mg से ज़्यादा = केस",
+     "accent"
+    ]
+   ],
+   "emoji": "1️⃣"
+  },
+  {
+   "at": "दूसरी बात",
+   "photo": "https://images.unsplash.com/photo-1771240550737-1a1c81bfadf0",
+   "card": [
+    [
+     "दूसरी बात • पहली बार",
+     "kicker"
+    ],
+    [
+     "₹10,000 जुर्माना",
+     "title"
+    ],
+    [
+     "6 महीने तक जेल, या दोनों",
+     "accent"
+    ]
+   ],
+   "emoji": "2️⃣"
+  },
+  {
+   "at": "तीसरी बात",
+   "photo": "https://images.unsplash.com/photo-1637016887843-c6d136c06d74",
+   "card": [
+    [
+     "तीसरी बात • दोबारा",
+     "kicker"
+    ],
+    [
+     "₹15,000 जुर्माना",
+     "title"
+    ],
+    [
+     "2 साल तक जेल",
+     "accent"
+    ]
+   ],
+   "emoji": "3️⃣"
+  },
+  {
+   "at": "सबसे ज़रूरी",
+   "photo": "https://images.unsplash.com/photo-1761014586544-53fe5e1f1e25",
+   "card": [
+    [
+     "सबसे ज़रूरी",
+     "kicker"
+    ],
+    [
+     "पीकर गाड़ी नहीं",
+     "title"
+    ],
+    [
+     "कैब लें • चाबी दोस्त को",
+     "accent"
+    ],
+    [
+     "मोटर वाहन अधिनियम धारा 185",
+     "body"
+    ]
+   ],
+   "emoji": "🔑"
+  },
+  {
+   "at": "पार्टी जाने",
+   "photo": "https://images.unsplash.com/photo-1613638377394-281765460baa",
+   "card": [
+    [
+     "इन्हें भेजिए",
+     "kicker"
+    ],
+    [
+     "हर उस दोस्त को",
+     "title"
+    ],
+    [
+     "जो पार्टी में जा रहा है",
+     "accent"
+    ]
+   ],
+   "emoji": "📲"
+  },
+  {
+   "at": "आप नया",
+   "photo": "https://images.unsplash.com/photo-1577046848358-4623c0859b8a",
+   "card": [
+    [
+     "आपकी राय",
+     "kicker"
+    ],
+    [
+     "नया साल",
+     "title"
+    ],
+    [
+     "कहाँ मना रहे हैं?",
+     "accent"
+    ]
+   ],
+   "emoji": "💬"
+  },
+  {
+   "at": "फॉलो करें",
+   "photo": "https://images.unsplash.com/photo-1517263904808-5dc91e3e7044",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "दोस्तों को भेजें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}
