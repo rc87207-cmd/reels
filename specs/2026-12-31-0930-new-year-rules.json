@@ -1,0 +1,204 @@
+{
+ "voice": "tts:st:M5",
+ "tts_speed": 1.05,
+ "out": "/home/claude/work/rules/rules.mp4",
+ "badge": "ज़रूरी जानकारी",
+ "badge_emoji": "⚠️",
+ "music_seed": 1301,
+ "photo_credit": "Symbolic photos: Unsplash (Planet Volumes, rupixen, Markus Winkler, Mika Baumeister, Jay Openiano, Brett Jordan, David Dvořáček, Zoshua Colah)",
+ "lower_third": [
+  "1 जनवरी 2027 से नए नियम",
+  "स्रोत: RBI निर्देश 2026 • आयकर विभाग (धारा 234-I)"
+ ],
+ "hook": {
+  "lines": [
+   [
+    "कल से बदल रहे हैं",
+    "white"
+   ],
+   [
+    "बैंक और टैक्स के नियम!",
+    "yellow"
+   ]
+  ],
+  "emoji": "🚨"
+ },
+ "script": "कल से आपके बैंक और टैक्स के नियम बदल रहे हैं! आज चूके, तो हज़ारों रुपये की फ़ीस। पहली बात, आयकर रिटर्न की गलती आज ही सुधारिए। कल से पाँच हज़ार रुपये तक फ़ीस लगेगी। दूसरी बात, पाँच सौ रुपये तक के पेमेंट पर कई बैंक मैसेज बंद कर रहे हैं। तीसरी बात, वसूली एजेंट सिर्फ़ सुबह आठ से शाम सात बजे तक फ़ोन करेंगे। सबसे ज़रूरी, बैंक में अपना ईमेल जुड़वाइए। घर वालों को ये वीडियो अभी भेजिए। कौन सा नियम काम का लगा? कमेंट में बताइए। फॉलो करें, रोहित टेक लीगल।",
+ "sections": [
+  {
+   "at": "कल से आपके",
+   "photo": "https://images.unsplash.com/photo-1771199303520-a1765c8ce1dc",
+   "card": [
+    [
+     "आज 31 दिसंबर",
+     "kicker"
+    ],
+    [
+     "कल से नए नियम",
+     "title"
+    ],
+    [
+     "बैंक • टैक्स • लोन",
+     "accent"
+    ]
+   ],
+   "emoji": "📅"
+  },
+  {
+   "at": "आज चूके",
+   "photo": "https://images.unsplash.com/photo-1565374392032-8007fb37c26e",
+   "card": [
+    [
+     "आज आखिरी दिन",
+     "kicker"
+    ],
+    [
+     "आज चूके तो",
+     "title"
+    ],
+    [
+     "हज़ारों की फ़ीस",
+     "accent"
+    ]
+   ],
+   "emoji": "😱"
+  },
+  {
+   "at": "पहली बात",
+   "photo": "https://images.unsplash.com/photo-1598432439250-0330f9130e14",
+   "card": [
+    [
+     "पहली बात • आयकर रिटर्न",
+     "kicker"
+    ],
+    [
+     "गलती सुधारें आज ही",
+     "title"
+    ],
+    [
+     "कल से ₹1,000 से ₹5,000 फ़ीस",
+     "accent"
+    ]
+   ],
+   "emoji": "1️⃣"
+  },
+  {
+   "at": "दूसरी बात",
+   "photo": "https://images.unsplash.com/photo-1587906697341-bfbde76785c7",
+   "card": [
+    [
+     "दूसरी बात • बैंक SMS",
+     "kicker"
+    ],
+    [
+     "₹500 तक के पेमेंट",
+     "title"
+    ],
+    [
+     "कई बैंक मैसेज बंद करेंगे",
+     "accent"
+    ]
+   ],
+   "emoji": "2️⃣"
+  },
+  {
+   "at": "तीसरी बात",
+   "photo": "https://images.unsplash.com/photo-1787834565306-6cc7169397e3",
+   "card": [
+    [
+     "तीसरी बात • लोन वसूली",
+     "kicker"
+    ],
+    [
+     "सुबह 8 से शाम 7 बजे",
+     "title"
+    ],
+    [
+     "धमकी देना मना",
+     "accent"
+    ]
+   ],
+   "emoji": "3️⃣"
+  },
+  {
+   "at": "सबसे ज़रूरी",
+   "photo": "https://images.unsplash.com/photo-1596526131083-e8c633c948d2",
+   "card": [
+    [
+     "सबसे ज़रूरी • आज ही करें",
+     "kicker"
+    ],
+    [
+     "बैंक में ईमेल जोड़ें",
+     "title"
+    ],
+    [
+     "ऐप नोटिफ़िकेशन चालू रखें",
+     "accent"
+    ],
+    [
+     "हर पेमेंट पर नज़र रहेगी",
+     "body"
+    ]
+   ],
+   "emoji": "✅"
+  },
+  {
+   "at": "घर वालों",
+   "photo": "https://images.unsplash.com/photo-1571867424488-4565932edb41",
+   "card": [
+    [
+     "📲 इन्हें भेजिए",
+     "kicker"
+    ],
+    [
+     "घर के हर सदस्य को",
+     "title"
+    ],
+    [
+     "जिसका बैंक खाता है",
+     "accent"
+    ]
+   ],
+   "emoji": "📲"
+  },
+  {
+   "at": "कौन सा",
+   "photo": "https://images.unsplash.com/photo-1565371768838-2479eb537a78",
+   "card": [
+    [
+     "आपकी राय",
+     "kicker"
+    ],
+    [
+     "कौन सा नियम",
+     "title"
+    ],
+    [
+     "सबसे काम का?",
+     "accent"
+    ]
+   ],
+   "emoji": "💬"
+  },
+  {
+   "at": "फॉलो करें",
+   "photo": "https://images.unsplash.com/photo-1748335354035-1c0462335fce",
+   "card": [
+    [
+     "Follow करें",
+     "title"
+    ],
+    [
+     "@rohit_tec_legal",
+     "handle"
+    ],
+    [
+     "घर वालों को भेजें",
+     "body"
+    ]
+   ],
+   "emoji": "🔔"
+  }
+ ]
+}

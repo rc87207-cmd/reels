@@ -62,9 +62,16 @@ def transcribe(work):
 
 def align(script_words, wh):
     """map each script word -> (start,end) using char-level matching against whisper words"""
-    def norm(s): return re.sub(r"[^ऀ-ॿ0-9a-zA-Z]", "", s)
+    # whisper writes numbers as digits ("5000") while the script spells them out ("पाँच हज़ार"):
+    # drop digits on the whisper side and number words on the script side (they get interpolated),
+    # and ignore nukta / chandrabindu spelling differences, so later words stay aligned.
+    NUMW = set("एक दो तीन चार पाँच पांच छह छः सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस तीस चालीस पचास साठ सत्तर अस्सी नब्बे सौ हज़ार हजार लाख करोड़ करोड इकतीस".split())
+    def norm(s):
+        s = re.sub(r"[^ऀ-ॿa-zA-Z]", "", s)
+        return s.replace("\u093c", "").replace("\u0901", "\u0902")
     sc, sc_idx = "", []
     for i, w in enumerate(script_words):
+        if re.sub(r"[^ऀ-ॿ]", "", w) in NUMW: continue
         n = norm(w); sc += n; sc_idx += [i] * len(n)
     wc, wc_t = "", []
     for (a, b, w) in wh:
