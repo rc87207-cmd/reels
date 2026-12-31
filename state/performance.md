@@ -20,7 +20,8 @@
 | 2026-12-25 | Coaching refund | 33 | 0 | 0 | 62% |
 | 2026-12-30 | Pranav V chess | 132 | 0 | 0 | 53% |
 | 2026-12-30 | NYE drink-drive (19:02) | 8 (first hours) | 0 | 0 | 57% |
-| 2026-12-31 | Kal se naye bank/tax niyam | (new) | | | |
+| 2026-12-31 | Kal se naye bank/tax niyam | 126 (cached) | 0 | 1 | |
+| 2027-01-01 | Naye saal ki badhai APK thagi (00:30) | (new) | | | |
 
 ## Lessons
 - Shares = reach. Reels with 0 shares stay under ~200 views.
