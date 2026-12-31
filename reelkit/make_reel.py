@@ -288,6 +288,38 @@ def emoji_sprite(ch, size):
     except Exception:
         return None
 
+def file_bubble(greet, fname, size_txt="6.2 MB"):
+    """generic chat message with a file attached (scam-alert reels). Returns (sprite, centre offset of the '.apk' part)"""
+    im = Image.new("RGBA", (940, 400), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([14, 18, 934, 394], radius=40, fill=(0, 0, 0, 120))
+    d.rounded_rectangle([4, 4, 924, 380], radius=40, fill=(252, 252, 250, 255))
+    d.text((40, 24), "+91 98XXX XXXXX", font=fpop("Bold", 36), fill=(210, 60, 50))
+    im.alpha_composite(sprite_text(greet, fdev("Black", 62), DARK, pad=4), (36, 78))
+    d.rounded_rectangle([30, 190, 898, 350], radius=26, fill=(226, 238, 230, 255))
+    d.rounded_rectangle([52, 210, 160, 330], radius=16, fill=(40, 150, 90, 255))
+    d.text((106, 270), "APK", font=fpop("Bold", 40), fill=WHITE, anchor="mm")
+    base, ext = os.path.splitext(fname); f = fpop("Bold", 46)
+    d.text((184, 214), base, font=f, fill=DARK); x = 184 + d.textlength(base, font=f)
+    d.text((x, 214), ext, font=f, fill=(215, 40, 35)); xe = x + d.textlength(ext, font=f)
+    d.text((184, 284), size_txt + "  •  APK", font=fpop("Medium", 32), fill=(95, 100, 115))
+    return im, ((x + xe) / 2 - 470, 244 - 200)
+
+def fireworks(im, t, seed=5):
+    rg = random.Random(seed); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    cols = [(255, 215, 90), (255, 110, 90), (120, 220, 255), (190, 255, 150), (255, 150, 230)]
+    for b in range(24):
+        t0 = b * 0.42 + rg.uniform(0, .2) - 0.3; cx = rg.uniform(90, W - 90); cy = rg.uniform(230, 560); col = rg.choice(cols); R = rg.uniform(190, 330)
+        u = (t - t0) / 1.3
+        ang = [(rg.uniform(0, 6.283), rg.uniform(.55, 1)) for _ in range(46)]
+        if not 0 <= u < 1: continue
+        for a, m in ang:
+            for q in range(4):
+                v = u - q * 0.035
+                if v <= 0: continue
+                r = R * m * eo(v); x = cx + r * math.cos(a); y = cy + r * math.sin(a) + 130 * v * v; z = max(1, 5.5 * (1 - u) - q * .8 + 1)
+                d.ellipse([x - z, y - z, x + z, y + z], fill=col + (int(235 * (1 - u) * (1 - q * .22)),))
+    im.alpha_composite(ov)
+
 def rotate(spr, deg): return spr.rotate(deg, resample=Image.BICUBIC, expand=True)
 
 # ---------------------------------------------------------------- main
@@ -486,6 +518,11 @@ def main(spec_path):
     fb2 = box(520, 120, fill=(60, 64, 80, 255), r=60)
     ft2 = sprite_text("Following", fpop("Bold", 58), WHITE, pad=4); fb2.alpha_composite(ft2, (260 - ft2.width // 2, 60 - ft2.height // 2))
     bell = emoji_sprite("🔔", 90)
+    bub = file_bubble(*spec["bubble"]) if spec.get("bubble") else None
+    stamp = None
+    if bub:
+        st_ = sprite_text(spec.get("bubble_stamp", "खतरा!"), fdev("Black", 96), WHITE, pad=6)
+        stamp = box(st_.width + 60, st_.height + 24, fill=(215, 30, 30, 245), outline=WHITE + (255,), width=7, r=20); stamp.alpha_composite(st_, (30, 12)); stamp = rotate(stamp, 9)
     CTA0 = S[-1][0]; CLICK = CTA0 + 1.6
 
     def shake_at(t):
@@ -541,6 +578,8 @@ def main(spec_path):
             yy = (y - t * sp) % H; d.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 190, 70, 60))
         if k > 0 and tr < 0.7 and k % 3 == 0:
             lx = int(-leak.width + (W + leak.width) * (tr / 0.7)); im.alpha_composite(leak, (lx, -300))
+        if spec.get("fireworks") and (t < HOOK_END or k == len(S) - 1): fireworks(im, t if t < HOOK_END else tr)
+        d = ImageDraw.Draw(im)
         d.rectangle([0, 0, W, 14], fill=(255, 255, 255, 40)); d.rectangle([0, 0, int(W * t / TOTAL), 14], fill=GOLD + (255,))
         paste(im, badge, W / 2 + dx, 150 + dy, 1 + 0.03 * math.sin(t * 6), eo(t / 0.25))
 
@@ -550,7 +589,10 @@ def main(spec_path):
                 paste(im, sp, W / 2 + dx, 780 + j * 175 + dy, 1.6 - 0.6 * eb(x), eo(x * 1.6))
             if he is not None:
                 x = (t - 0.5) / 0.4; paste(im, rotate(he, 10 * math.sin(t * 4)), W / 2 + dx, 560 + dy, eb(x), eo(x * 2))
-            if t > 0.9: paste(im, watch, W / 2, 1320, 1 + 0.04 * math.sin(t * 8), eo((t - 0.9) / 0.3))
+            if bub:
+                paste(im, bub[0], W / 2 + dx, 1290 + dy, eb((t - 0.35) / 0.35), eo((t - 0.35) / 0.2))
+                if t > 1.3: paste(im, stamp, 800 + dx, 1130 + dy, 2.2 - 1.2 * eo((t - 1.3) / 0.2), 1)
+            if t > 0.9: paste(im, watch, W / 2, 1580 if bub else 1320, 1 + 0.04 * math.sin(t * 8), eo((t - 0.9) / 0.3))
         else:                 # ------------- BODY
             x = (tr / 0.45) if (k > 0 and a0 > HOOK_END + 0.01) else ((t - HOOK_END) / 0.5)
             out_a = min(1, (a1 - t) / 0.22) if k < len(S) - 1 else 1
@@ -565,6 +607,11 @@ def main(spec_path):
                 if s0 <= t < s1 and t < CTA0:
                     u = (t - s0) / 0.22; fade = min(1, (s1 - t) / 0.15)
                     paste(im, sticker(txt), 760 + dx, 1170 + dy, eb(u) * (1 + 0.03 * math.sin(t * 10)), min(eo(u * 2), fade))
+            if bub and secs[k][2].get("bubble"):   # message again, ring around the file ending
+                bs = eb((tr - 0.35) / 0.4); paste(im, bub[0], W / 2 + dx, 1150 + dy, bs, eo((tr - 0.35) / 0.2))
+                if tr > 1.0:
+                    ex, ey = W / 2 + bub[1][0], 1150 + bub[1][1]; g = 1 + 0.10 * math.sin(t * 9)
+                    ImageDraw.Draw(im).ellipse([ex - 72 * g, ey - 46 * g, ex + 72 * g, ey + 46 * g], outline=(230, 25, 25), width=11)
             if t >= CTA0:    # follow button + bell + tap
                 u = (t - CTA0 - 0.6) / 0.4
                 btn = fb if t < CLICK else fb2
