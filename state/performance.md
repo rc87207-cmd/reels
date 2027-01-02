@@ -22,6 +22,7 @@
 | 2026-12-30 | NYE drink-drive (19:02) | 8 (first hours) | 0 | 0 | 57% |
 | 2026-12-31 | Kal se naye bank/tax niyam | 126 (cached) | 0 | 1 | |
 | 2027-01-01 | Naye saal ki badhai APK thagi (00:30) | (new) | | | |
+| 2027-01-02 | RBI thagi muawza 25,000 (Rohit-Riya 3D cartoon) | (new) | | | |
 
 ## Lessons
 - Shares = reach. Reels with 0 shares stay under ~200 views.
